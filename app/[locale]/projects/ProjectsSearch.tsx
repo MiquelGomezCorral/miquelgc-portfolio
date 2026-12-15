@@ -8,7 +8,8 @@ import cn from "classnames"
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration"
 import type { ProjectType } from "@/app/[locale]/(utils)/(constants)/project.text.d"
 import { getTechnologyCathegories, getTechTitle, techCategoryStyle, type TechCategoryKey, type TechnologyString } from "@/app/[locale]/(utils)/(constants)/technologies.d"
-import { Divider, YearDivider } from "@/app/[locale]/(utils)/(components)/Divider"
+import { YearDivider } from "@/app/[locale]/(utils)/(components)/Divider"
+import { SectionHeader } from "@/app/[locale]/(utils)/(components)/Section"
 import { Icon } from "@/app/[locale]/(utils)/(components)/Icons"
 import { SearchFilter, type SearchFacet, type SearchField } from "@/app/[locale]/(utils)/(components)/SearchFilter"
 import { MultiChoice } from "@/app/[locale]/(utils)/(components)/Buttons"
@@ -131,6 +132,8 @@ export function ProjectsSearch({ main, others, locale }: { main: ProjectType[], 
 }
 
 function DefaultProjects({ main, others, showYears }: { main: ProjectType[], others: ProjectType[], showYears: boolean }) {
+  const { t } = useTranslation("projects")
+
   return (
     <>
       <div className="flex flex-col justify-center gap-6">
@@ -149,7 +152,7 @@ function DefaultProjects({ main, others, showYears }: { main: ProjectType[], oth
 
       {others.length > 0 &&
         <div className="mt-16">
-          <Divider />
+          <SectionHeader title={t("others.title")} iconName={t("others.icon")} size="small" adjustIcon/>
 
           <OthersCarousel projects={others} />
         </div>

@@ -10,7 +10,8 @@ class Configuration {
     // =============== General ===============
     public numProjectsLanding = 5,
     public projectOtherTag = "other" as const,
-    public projectTags = ["class", "other", "competition"] as const,
+    public projectInteractiveTag = "interactive" as const,
+    public projectTags = ["class", "other", "competition", "interactive"] as const,
     public projectSearchScores = {
       titleSame: 10,
       titleOther: 5,

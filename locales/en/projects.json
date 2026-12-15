@@ -12,11 +12,16 @@
     "sort-relevancy": "Relevancy",
     "sort-time": "Time",
     "no-projects-filter": "No projects match the current filters.",
+    "others": {
+        "title": "Other projects",
+        "icon": "miscelanea"
+    },
     "tags": {
         "title": "Tags",
         "class": "Class",
         "other": "Other",
-        "competition": "Competition"
+        "competition": "Competition",
+        "interactive": "Interactive"
     },
 
     "string": {

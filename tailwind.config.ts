@@ -45,6 +45,7 @@ const config: Config = {
           500: "oklch(43.6% 0.23 296.2)",
           700: "oklch(45.0% 0.15 296.0)",
           900: "oklch(30.0% 0.10 296.0)",
+          "900-a": "oklch(30.0% 0.10 296.0 / <alpha-value>)",
         },
         "miquel-green": {
           100: "oklch(91.6% 0.07 170.0)",
@@ -119,6 +120,7 @@ const config: Config = {
         'marquee': "marquee var(--duration) linear infinite",
         "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
         'spin-slow': 'spin 5s linear infinite',
+        'ping-slow': 'ping 6s cubic-bezier(0, 0, 0.2, 1) infinite',
         'shimmer': 'shimmer 15s infinite linear'
       },
     },

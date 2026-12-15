@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import cn from 'classnames';
+import { useTranslation } from "react-i18next";
+import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
 import { IconLink } from "@/app/[locale]/(utils)/(components)/Icons";
 import { ProjectType } from "@/app/[locale]/(utils)/(constants)/project.text.d";
 import GlowingText from "@/app/[locale]/(utils)/(components)/GlowingText";
@@ -16,6 +18,24 @@ export function Project({ object, disabled, seeMore, descriptionBelow, linkGit =
   const cardLink = linkGit ? object.github : projectLink
   const linkTarget = linkGit ? "_blank" : undefined
   const linkRel = linkGit ? "noopener noreferrer" : undefined
+
+  const { t } = useTranslation("projects")
+  const interactive = !seeMore && object.tags.includes(CONFIG.projectInteractiveTag)
+  const rowTone = interactive
+    ? "bg-miquel-purple-900-a/20 hover:bg-miquel-purple-900-a/40 ring-1 ring-inset ring-miquel-purple-900"
+    : !disabled && "hover:bg-miquel-black-500"
+
+  // No chip: a feathered dark glow and a soft shadow keep the dot and the label readable on any thumbnail.
+  const contrastShadow = "drop-shadow-[0_0_4px_rgba(0,0,0,0.9)]"
+  const interactiveBadge = interactive && (
+    <span className="absolute left-3.5 top-3 flex items-center gap-2 rounded-full bg-black/30 text-xs font-semibold text-miquel-purple-100 shadow-[0_0_10px_7px_rgba(0,0,0,0.3)]">
+      <span className="relative h-2 w-2" aria-hidden>
+        <span className="absolute -inset-1.5 rounded-full bg-miquel-purple-200 opacity-75 animate-ping-slow motion-reduce:hidden" />
+        <span className={cn("absolute inset-0 rounded-full bg-miquel-purple-200", contrastShadow)} />
+      </span>
+      <span className={contrastShadow}>{t("tags.interactive")}</span>
+    </span>
+  )
 
   const image = object.logo && (
     <Link
@@ -46,6 +66,7 @@ export function Project({ object, disabled, seeMore, descriptionBelow, linkGit =
         className="absolute rounded-xl w-[95%] lg:w-10/12 group-hover/img:lg:w-11/12 lg:translate-x-4 transition-[width,transform,opacity] duration-500 aspect-video opacity-0 group-hover/img:opacity-100"
         />
       )}
+      {interactiveBadge}
     </Link>
   )
 
@@ -80,7 +101,7 @@ export function Project({ object, disabled, seeMore, descriptionBelow, linkGit =
 
   if (descriptionBelow) {
     return (
-      <li className="relative flex h-full flex-col gap-4 p-4 rounded-xl transition-[background-position,background-color] duration-300 group/proyect hover:bg-miquel-black-500">
+      <li className={cn("relative flex h-full flex-col gap-4 p-4 rounded-xl transition-[background-position,background-color] duration-300 group/proyect", rowTone)}>
         <main className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {image}
 
@@ -104,10 +125,9 @@ export function Project({ object, disabled, seeMore, descriptionBelow, linkGit =
     <li
       className={cn(
         "relative grid grid-cols-1 lg:max-h-64 lg:grid-cols-12 gap-4 p-4 rounded-xl transition-[background-position,background-color,height,padding,filter] duration-300 group/proyect",
-        {
-          "hover:bg-miquel-black-500" : !disabled,
-          "pt-1 h-16 overflow-hidden blur-sm": seeMore
-      })} // hover:scale-105
+        rowTone,
+        { "pt-1 h-16 overflow-hidden blur-sm": seeMore }
+      )} // hover:scale-105
     >
       {image}
 

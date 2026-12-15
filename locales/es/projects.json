@@ -12,11 +12,16 @@
     "sort-relevancy": "Relevancia",
     "sort-time": "Fecha",
     "no-projects-filter": "Ningún proyecto coincide con los filtros actuales.",
+    "others": {
+        "title": "Otros proyectos",
+        "icon": "miscelanea"
+    },
     "tags": {
         "title": "Etiquetas",
         "class": "Clase",
         "other": "Otros",
-        "competition": "Competición"
+        "competition": "Competición",
+        "interactive": "Interactivo"
     },
 
     "string": {
