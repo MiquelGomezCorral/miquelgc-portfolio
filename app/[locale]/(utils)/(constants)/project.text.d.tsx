@@ -176,6 +176,7 @@ export const getProjects = (t: TFunction):  ProjectType[] => {
     date: t("string.date"),
     descriptionLong:t("string.description_long"),
     logo: "String Art (1)",
+    gif: "String Art animation",
     screenShoots: Array.from({ length: 4 }, (_, i) => `String Art (${i+1})`),
     link: ProjectsFolder+"string_art",
     youtube: YoutubeEmbed+"", //video id
@@ -207,6 +208,7 @@ export const getProjects = (t: TFunction):  ProjectType[] => {
     date: t("smoking.date"),
     descriptionLong:t("smoking.description_long"),
     logo: "Smoking",
+    gif: "Smoking animation",
     screenShoots: [], // Array.from({ length: 0 }, (_, i) => `Smoking (${i+1})`),
     link: ProjectsFolder+"smoking",
     youtube: YoutubeEmbed+"", //video id
