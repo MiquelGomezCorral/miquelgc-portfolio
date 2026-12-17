@@ -2,7 +2,7 @@
 
 import cn from 'classnames';
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
 import { Suspense, useState, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
 
@@ -18,7 +18,7 @@ import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
 export default function Header({sticky}: {sticky?: boolean}) {
   const {t} = useTranslation("header");
   const [showMenu, setshowMenu] = useState(false)
-  const pathname = usePathname()
+  const pathname = useBrowserPathname()
   const isLanding = pathname === "/" || pathname === "/es"
 
   useEffect(() => {

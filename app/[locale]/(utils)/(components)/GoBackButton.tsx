@@ -1,12 +1,12 @@
 "use client"
 import cn from 'classnames';
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
 import { Icon } from '@/app/[locale]/(utils)/(components)/Icons';
 
 export function GoBackButton(){
 	const router = useRouter()
-	const pathname = usePathname()
-	const searchParams = useSearchParams()
+	const pathname = useBrowserPathname()
 	const localePrefix = pathname.startsWith("/es") ? "/es" : ""
 	const landingPath = localePrefix || "/"
 	const projectsPath = `${localePrefix}/projects`
@@ -14,7 +14,8 @@ export function GoBackButton(){
 	const isProjectsDetail = pathname.startsWith(`${projectsPath}/`)
 
 	const goBack = () => {
-		const fromProjects = searchParams.get("from") === "projects"
+		// Read at click time: useSearchParams() would keep this button out of the prebuilt HTML.
+		const fromProjects = new URLSearchParams(window.location.search).get("from") === "projects"
 		router.push(isProjectsDetail && fromProjects ? projectsPath : landingPath)
 	}
 

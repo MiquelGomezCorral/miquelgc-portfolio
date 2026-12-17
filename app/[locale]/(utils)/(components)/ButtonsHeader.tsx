@@ -3,7 +3,8 @@
 
 import cn from "classnames"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
+import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname"
 import { useState } from "react"
 import { useTranslation } from 'react-i18next';
 
@@ -77,7 +78,7 @@ interface HeaderButtonLinkProps  {
 }
 export function ButtonLink({icon, link, blank, notAddToStack, stayPage, onClick, className, activeScale, ...props }: HeaderButtonLinkProps){
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = useBrowserPathname()
   const href = stayPage ? link.startsWith("#") ? link : `${pathname === "/" ? "" : pathname}/${link}` : link
 
   return (

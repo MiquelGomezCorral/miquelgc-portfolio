@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
 import cn from 'classnames';
 import { useTranslation } from "react-i18next";
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
@@ -12,7 +12,7 @@ import GlowingText from "@/app/[locale]/(utils)/(components)/GlowingText";
 import { TechnologyMarquee } from "@/app/[locale]/(utils)/(components)/Technologies";
 
 export function Project({ object, disabled, seeMore, descriptionBelow, linkGit = false }: { object: ProjectType, disabled?: boolean, seeMore?: boolean, descriptionBelow?: boolean, linkGit?: boolean }) {
-  const pathname = usePathname()
+  const pathname = useBrowserPathname()
   const fromProjects = pathname === "/projects" || pathname === "/es/projects"
   const projectLink = fromProjects ? `${object.link}?from=projects` : object.link
   const cardLink = linkGit ? object.github : projectLink

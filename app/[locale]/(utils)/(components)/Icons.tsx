@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
 import cn from 'classnames';
 import GlowingText from "./GlowingText";
 
@@ -100,7 +100,7 @@ interface IconLinkProps extends IconProps{
 }
 export function IconLink({ link, blank, notAddToStack, stayPage, onClick, className, ...props}: IconLinkProps) {
   const { goToPageFrom } = usePageStackStore()
-  const pathname = usePathname()
+  const pathname = useBrowserPathname()
   const href = stayPage ? link.startsWith("#") ? link : `${pathname === "/" ? "" : pathname}/${link}` : link
   
   return (

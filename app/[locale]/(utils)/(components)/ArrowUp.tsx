@@ -2,11 +2,11 @@
 
 import { ButtonLink } from "@/app/[locale]/(utils)/(components)/ButtonsHeader";
 import { IconLink } from "./Icons";
-import { usePathname } from "next/navigation"
+import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname"
 import { useTranslation } from "react-i18next";
 
 export function ArrowUp() {
-  const pathname = usePathname()
+  const pathname = useBrowserPathname()
   const {t} = useTranslation("footer")
   const isProjectsPage = pathname === "/projects" || pathname === "/es/projects"
 

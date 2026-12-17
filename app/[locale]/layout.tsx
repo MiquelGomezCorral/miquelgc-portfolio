@@ -4,9 +4,15 @@ import "@/styles/globals.css";
 import { ToastContainer } from "@/app/[locale]/(utils)/(components)/Toast";
 import PhysicsBalls from "@/app/[locale]/(utils)/(components)/PhysicsBalls";
 import StyledComponentsRegistry from "@/app/lib/styled-components-registry";
+import i18nConfig from "@/i18nConfig";
 
 
 const inter = Inter({ subsets: ["latin"] });
+
+// With this, every page under [locale] is prebuilt on the server at build time.
+export function generateStaticParams() {
+  return i18nConfig.locales.map(locale => ({ locale }))
+}
 
 const speculationRules = {
   prefetch: [

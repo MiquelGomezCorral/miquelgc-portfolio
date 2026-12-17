@@ -33,6 +33,8 @@ rm -rf .next && bun dev   # full wipe + restart (Linux)
 - **Route groups**: `(utils)` for shared components/constants/functions, `(global_state)` for Zustand store, `(sections)` for page section components.
 - **Projects page**: `app/[locale]/projects/page.tsx` lists projects; `[slug]/page.tsx` renders individual project pages; several named subdirs (`string_art/`, `boids_simulator/`, etc.) have their own `page.tsx` entries as interactive canvases/visualizations.
 - **Path alias** `@/*` → project root (tsconfig.json).
+- **Every page under `[locale]` is prebuilt** per language (`generateStaticParams` in `app/[locale]/layout.tsx`); GitHub data refreshes through the cache tags dropped by `app/api/revalidate/route.ts`. Avoid `cookies()`, `headers()` or `searchParams` in these pages: they turn the page back into a per-visit render.
+- **Pathname in markup**: a prebuilt English page is rendered as `/en/...` while the browser shows no prefix. When what a component renders depends on the pathname, use `useBrowserPathname` (`(utils)/(functions)/useBrowserPathname.ts`), not `usePathname`.
 
 ### Key files
 
