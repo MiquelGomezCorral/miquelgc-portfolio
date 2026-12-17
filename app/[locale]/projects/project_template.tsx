@@ -37,6 +37,14 @@ export function ProjectPageTemplate({object,  t, params, headerDisplay, stickyHe
                   allowFullScreen
                   className="rounded-xl w-full h-full"
                   ></iframe>
+                  : object.gif ?
+                  <Image
+                  src={object.gif.startsWith("http") ? object.gif : `/assets/projects/${object.gif}.webp`}
+                  alt={object.title}
+                  fill
+                  unoptimized
+                  className="rounded-xl"
+                  />
                   : object.logo ?
                   <Image
                   src={object.logo.startsWith("http") ? object.logo : `/assets/projects/${object.logo}.webp`}
