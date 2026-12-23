@@ -63,6 +63,40 @@ rm -rf .next && bun dev   # full wipe + restart (Linux)
 - Merge: `develop` → `main` → push → switch back to `develop`.
 - `setup/merge.sh` automates this (local use only, no CI).
 
+## Search data (SEO and AI assistants)
+
+What search engines and AI assistants read about the site. None of it shows on the pages, so
+it goes stale without anyone noticing: update it when the owner's profile changes.
+
+| What changed | Where to update |
+|---|---|
+| Role or job title | `PROFILE.jobTitle` in `app/[locale]/(utils)/(functions)/seo.ts`; `seo.home_title` and `seo.home_description` in `locales/{en,es}/general.json`; `public/llms.txt` |
+| New skills or focus | `PROFILE.knowsAbout` in `seo.ts`; `seo.home_description` and `seo.projects_description` in both locales; `public/llms.txt` |
+| Company | `PROFILE.worksFor` in `seo.ts` |
+| Degree or university | `PROFILE.alumniOf` in `seo.ts` |
+| Portrait | `PROFILE.image` in `seo.ts`; it must be a committed file under `public/` |
+| City | `PROFILE.address` in `seo.ts`; the two `seo.home_description` texts; `public/llms.txt` |
+| GitHub or LinkedIn link | `GithubLink`, `LinkedinLink` in `constants.text.d.tsx`; `public/llms.txt` |
+| Domain | `siteUrl` in `configuration.tsx`; the links in `public/llms.txt` |
+| New page | export `generateMetadata` that returns `pageMetadata({...})`; add its path to `app/sitemap.ts` |
+
+A new GitHub project needs nothing: it gets its own title, and joins the sitemap at the next deploy at the latest.
+
+Rules:
+
+- A page returns the whole `pageMetadata` object. Next replaces, not merges, `openGraph` and
+  `alternates` between layout and page.
+- Location in search data is "Valencia"; never write "Almenara" there.
+- `/banking/*` is `noindex` and is named in no sitemap, `robots.txt`, `llms.txt` or link. Do not
+  add a `Disallow` for it: that would advertise the path and hide the `noindex`.
+- Visible page text is the owner's. Do not edit it for SEO.
+- No `dynamicParams` export: a parent's `false` stops newly added GitHub projects from opening.
+
+Check after a change: `bun run build && bun run start`, then read `/` and `/es` (title,
+description, the `application/ld+json` block), `/robots.txt`, `/sitemap.xml` and `/llms.txt`.
+On live, after the deploy: `npx lighthouse https://miquelgc.net --only-categories=seo` and
+`npx is-agentic miquelgc.net` (its report refreshes only when older than 6 hours).
+
 ## Adding a new locale string
 
 1. Add the key to the relevant namespace JSONs in both `locales/en/` and `locales/es/`.

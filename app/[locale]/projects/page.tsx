@@ -1,4 +1,5 @@
 
+import type { Metadata } from "next";
 import { ProjectsSearch } from "./ProjectsSearch";
 import Header from "@/app/[locale]/(sections)/Header";
 import Footer from "@/app/[locale]/(sections)/Footer";
@@ -8,8 +9,21 @@ import TranslationsProvider from "@/app/[locale]/(utils)/TranslationsProvider"
 import { projectNameSpaces } from "@/app/[locale]/(utils)/(constants)/nameSpaces.d"
 import { getGithubProjects } from "@/app/[locale]/(utils)/(constants)/github-projects";
 import { getProjects } from "@/app/[locale]/(utils)/(constants)/project.text.d";
+import { pageMetadata } from "@/app/[locale]/(utils)/(functions)/seo";
 
 const i18nNamespaces = projectNameSpaces
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const { t } = await initTranslations(locale, ["general"]);
+  return pageMetadata({
+    locale,
+    path: "/projects",
+    title: t("seo.projects_title"),
+    description: t("seo.projects_description"),
+  });
+}
+
 export default async function ProjectsPage({ params }: { params: any }) {
   const { locale } = await params;
   const { t, resources } = await initTranslations(locale, i18nNamespaces);

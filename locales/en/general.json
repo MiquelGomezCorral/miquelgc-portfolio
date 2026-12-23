@@ -4,5 +4,12 @@
     "copied": "Copied to clipboard: ",
     "copied-error": "Failed to copy text ",
 
-    "youFoundMe": "YOU FOUND ME AHHH!"
+    "youFoundMe": "YOU FOUND ME AHHH!",
+
+    "seo": {
+        "home_title": "Miquel Gómez Corral | AI & Machine Learning Engineer",
+        "home_description": "Miquel Gómez Corral is an AI & Machine Learning Engineer in Valencia, Spain, working on computer vision, LLMs, RAG systems and agents. Projects, experience and studies.",
+        "projects_title": "Projects",
+        "projects_description": "AI, machine learning and software projects by Miquel Gómez Corral: computer vision, reinforcement learning, LLM agents and interactive demos, with code and write-ups."
+    }
 }
