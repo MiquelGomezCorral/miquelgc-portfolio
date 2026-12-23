@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
 import { FullName, GithubLink, LinkedinLink } from "@/app/[locale]/(utils)/(constants)/constants.text.d";
 
-// Search-facing facts about the owner and the page metadata helpers. AGENTS.md ("Search data") lists every place such data lives.
+// Search-facing facts about the owner (name and profile links come from constants.text.d) and the page metadata helpers.
+// AGENTS.md ("Search data") lists every place such data lives.
 const PROFILE = {
   name: FullName,
   alternateName: "Miquel Gómez",

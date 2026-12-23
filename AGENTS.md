@@ -70,6 +70,7 @@ it goes stale without anyone noticing: update it when the owner's profile change
 
 | What changed | Where to update |
 |---|---|
+| Name | `FullName` in `constants.text.d.tsx`; `PROFILE.alternateName` in `seo.ts`; the `seo.home_*` and `seo.projects_description` texts in both locales; `public/llms.txt` |
 | Role or job title | `PROFILE.jobTitle` in `app/[locale]/(utils)/(functions)/seo.ts`; `seo.home_title` and `seo.home_description` in `locales/{en,es}/general.json`; `public/llms.txt` |
 | New skills or focus | `PROFILE.knowsAbout` in `seo.ts`; `seo.home_description` and `seo.projects_description` in both locales; `public/llms.txt` |
 | Company | `PROFILE.worksFor` in `seo.ts` |
@@ -77,6 +78,7 @@ it goes stale without anyone noticing: update it when the owner's profile change
 | Portrait | `PROFILE.image` in `seo.ts`; it must be a committed file under `public/` |
 | City | `PROFILE.address` in `seo.ts`; the two `seo.home_description` texts; `public/llms.txt` |
 | GitHub or LinkedIn link | `GithubLink`, `LinkedinLink` in `constants.text.d.tsx`; `public/llms.txt` |
+| Projects list title | `seo.projects_title` in `locales/{en,es}/general.json` |
 | Domain | `siteUrl` in `configuration.tsx`; the links in `public/llms.txt` |
 | New page | export `generateMetadata` that returns `pageMetadata({...})`; add its path to `app/sitemap.ts` |
 
