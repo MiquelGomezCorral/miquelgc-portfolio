@@ -21,16 +21,16 @@ const PROFILE = {
 // Real size of the file; the declared size must match it.
 const DEFAULT_IMAGE = { url: "/assets/projects/Portfolio%20(6).webp", width: 1919, height: 1079 };
 
-// The path of one language version. The Spanish home is /es, not /es/.
-function localizedPath(locale: string, path: string): string {
-  if (locale === "en") return path;
-  return path === "/" ? "/es" : `/es${path}`;
+// Absolute URL of one language version of a path. The Spanish home is /es, not /es/.
+function localizedUrl(locale: string, path: string): string {
+  if (locale === "en") return `${CONFIG.siteUrl}${path}`;
+  return `${CONFIG.siteUrl}/es${path === "/" ? "" : path}`;
 }
 
-// Absolute URL of each language version of a path; x-default is English.
+// Every language version of a path; x-default is English.
 export function languageUrls(path: string) {
-  const en = `${CONFIG.siteUrl}${localizedPath("en", path)}`;
-  return { en, es: `${CONFIG.siteUrl}${localizedPath("es", path)}`, "x-default": en };
+  const en = localizedUrl("en", path);
+  return { en, es: localizedUrl("es", path), "x-default": en };
 }
 
 // Returns the whole object: Next replaces nested openGraph and alternates, never merges them.
@@ -40,38 +40,33 @@ export function pageMetadata({
   title,
   description,
   image,
-  absoluteTitle = false,
 }: {
   locale: string;
   path: string;
   title: string;
   description: string;
   image?: string;
-  absoluteTitle?: boolean;
 }): Metadata {
-  const urls = languageUrls(path);
-  const url = locale === "en" ? urls.en : urls.es;
-  const images = [{ ...(image ? { url: image } : DEFAULT_IMAGE), alt: title }];
+  const url = localizedUrl(locale, path);
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title,
     description,
-    alternates: { canonical: url, languages: urls },
+    alternates: { canonical: url, languages: languageUrls(path) },
     openGraph: {
       url,
       siteName: FullName,
       locale: locale === "es" ? "es_ES" : "en_US",
       type: "website",
-      images,
+      images: [{ ...(image ? { url: image } : DEFAULT_IMAGE), alt: title }],
     },
   };
 }
 
 export function profileJsonLd(locale: string, title: string, description: string) {
-  const urls = languageUrls("/");
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    url: locale === "en" ? urls.en : urls.es,
+    url: localizedUrl(locale, "/"),
     name: title,
     inLanguage: locale,
     mainEntity: {

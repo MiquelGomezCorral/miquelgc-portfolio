@@ -62,7 +62,7 @@ Each decision: date, what was decided, what was rejected, why.
 - **Deferred:** Healthchecks.io success/failure pings remain a separate follow-up and are not part of this code change.
 - **Locked.**
 
-### 2026-12-23 — Search-facing data has one owner; banking pages stay unlisted
+### 2026-12-23 — Search-facing page data comes from one helper; banking pages stay unlisted
 - **Chosen:** Page information for search engines and AI assistants is built by `pageMetadata` in `app/[locale]/(utils)/(functions)/seo.ts`; facts about the owner sit in its `PROFILE` constant (his name and profile links in `constants.text.d.tsx`), the domain in `CONFIG.siteUrl`, the wording in the `seo` keys of `locales/{en,es}/general.json` and in `public/llms.txt`. The "Search data" section of `AGENTS.md` lists every place. Every indexable page names itself as canonical with `en`, `es` and `x-default` alternates.
 - **Chosen:** `/banking/*` is `noindex` and never appears in the sitemap, `robots.txt`, `llms.txt` or links.
 - **Rejected:** A `Disallow` for `/banking` (it advertises the path and hides the `noindex`); `dynamicParams = false` to 404 bad locales (a parent's `false` stops new GitHub projects from opening; the layout calls `notFound()` instead); editing visible page text for SEO.

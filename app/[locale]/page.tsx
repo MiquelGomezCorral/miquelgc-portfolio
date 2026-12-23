@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     path: "/",
     title: t("seo.home_title"),
-    absoluteTitle: true,
     description: t("seo.home_description"),
   });
 }
