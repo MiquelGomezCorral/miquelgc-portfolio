@@ -8,7 +8,7 @@ import StyledComponentsRegistry from "@/app/lib/styled-components-registry";
 import i18nConfig from "@/i18nConfig";
 import initTranslations from "@/app/i18n";
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
-import { SITE_NAME } from "@/app/[locale]/(utils)/(functions)/seo";
+import { FullName } from "@/app/[locale]/(utils)/(constants)/constants.text.d";
 
 
 const inter = Inter({ subsets: ["latin"] });
@@ -43,15 +43,15 @@ const speculationRules = {
   ],
 };
 
-// Dot-paths such as /agent.txt carry no locale: return before any translation load; RootLayout 404s them.
+// Dot-paths such as /agent.txt arrive here as a locale; RootLayout answers 404 for them.
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!i18nConfig.locales.includes(locale)) return {};
   const { t } = await initTranslations(locale, ["general"]);
   return {
     metadataBase: new URL(CONFIG.siteUrl),
-    title: { default: t("seo.home_title"), template: `%s | ${SITE_NAME}` },
-    authors: [{ name: SITE_NAME }],
+    title: { default: t("seo.home_title"), template: `%s | ${FullName}` },
+    authors: [{ name: FullName }],
     icons: {
       icon: "/assets/Yo_circle_ico.ico",
       shortcut: "/assets/Yo_circle_ico.ico",

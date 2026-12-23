@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
-import { GithubLink, LinkedinLink } from "@/app/[locale]/(utils)/(constants)/constants.text.d";
+import { FullName, GithubLink, LinkedinLink } from "@/app/[locale]/(utils)/(constants)/constants.text.d";
 
-// The one owner of search-facing facts: the profile below and the page metadata helpers.
-// Visible page text stays in the locale files.
-export const PROFILE = {
-  name: "Miquel Gómez Corral",
+// Search-facing facts about the owner and the page metadata helpers. AGENTS.md ("Search data") lists every place such data lives.
+const PROFILE = {
+  name: FullName,
   alternateName: "Miquel Gómez",
   jobTitle: "AI & Machine Learning Engineer",
   image: "/assets/miquel/Vidext_cutout.webp",
@@ -18,15 +17,19 @@ export const PROFILE = {
   knowsAbout: ["Artificial intelligence", "Machine learning", "Computer vision", "Large language models", "Retrieval-augmented generation"],
 };
 
-export const SITE_NAME = PROFILE.name;
-
 // Real size of the file; the declared size must match it.
-const DEFAULT_IMAGE = "/assets/projects/Portfolio%20(6).webp";
+const DEFAULT_IMAGE = { url: "/assets/projects/Portfolio%20(6).webp", width: 1919, height: 1079 };
 
-// Relative paths resolve against metadataBase (CONFIG.siteUrl). The Spanish home is /es, not /es/.
-export function localizedPath(locale: string, path: string): string {
+// The path of one language version. The Spanish home is /es, not /es/.
+function localizedPath(locale: string, path: string): string {
   if (locale === "en") return path;
   return path === "/" ? "/es" : `/es${path}`;
+}
+
+// Absolute URL of each language version of a path; x-default is English.
+export function languageUrls(path: string) {
+  const en = `${CONFIG.siteUrl}${localizedPath("en", path)}`;
+  return { en, es: `${CONFIG.siteUrl}${localizedPath("es", path)}`, "x-default": en };
 }
 
 // Returns the whole object: Next replaces nested openGraph and alternates, never merges them.
@@ -45,37 +48,29 @@ export function pageMetadata({
   image?: string;
   absoluteTitle?: boolean;
 }): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
-  const englishUrl = localizedPath("en", path);
-  const url = localizedPath(locale, path);
-  const images = image
-    ? [{ url: image, alt: fullTitle }]
-    : [{ url: DEFAULT_IMAGE, width: 1919, height: 1079, alt: fullTitle }];
+  const urls = languageUrls(path);
+  const url = locale === "en" ? urls.en : urls.es;
+  const images = [{ ...(image ? { url: image } : DEFAULT_IMAGE), alt: title }];
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: {
-      canonical: url,
-      languages: { en: englishUrl, es: localizedPath("es", path), "x-default": englishUrl },
-    },
+    alternates: { canonical: url, languages: urls },
     openGraph: {
-      title: fullTitle,
-      description,
       url,
-      siteName: SITE_NAME,
+      siteName: FullName,
       locale: locale === "es" ? "es_ES" : "en_US",
       type: "website",
       images,
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images },
   };
 }
 
 export function profileJsonLd(locale: string, title: string, description: string) {
+  const urls = languageUrls("/");
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    url: `${CONFIG.siteUrl}${localizedPath(locale, "/")}`,
+    url: locale === "en" ? urls.en : urls.es,
     name: title,
     inLanguage: locale,
     mainEntity: {

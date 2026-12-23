@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!Smoking) return {};
   return pageMetadata({
     locale,
-    path: "/projects/smoking",
+    path: Smoking.link,
     title: Smoking.title,
     description: locale === "es" ? Smoking.search.description.es : Smoking.search.description.en,
   });

@@ -31,11 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function App({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const [{ resources }, { t }] = await Promise.all([
-    initTranslations(locale, i18nNamespaces),
-    initTranslations(locale, ["general"]),
-  ]);
-  const jsonLd = profileJsonLd(locale, t("seo.home_title"), t("seo.home_description"));
+  const { t, resources } = await initTranslations(locale, i18nNamespaces);
+  const jsonLd = profileJsonLd(locale, t("seo.home_title", { ns: "general" }), t("seo.home_description", { ns: "general" }));
   return (
     <TranslationsProvider
       namespaces={i18nNamespaces}

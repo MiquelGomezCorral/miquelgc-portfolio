@@ -16,25 +16,23 @@ const i18nNamespaces = projectNameSpaces
 const locales = ["en", "es"] as const
 
 // Shared by generateMetadata and the page: the GitHub tree is over Next's 2 MB cache limit, so each call downloads it again.
-const loadProjects = cache(async (locale: Parameters<typeof getGithubProjects>[0]) => {
+const loadProject = cache(async (locale: Parameters<typeof getGithubProjects>[0], slug: string) => {
   const { t, resources } = await initTranslations(locale, i18nNamespaces);
-  return { t, resources, projects: await getGithubProjects(locale, t) };
+  const project = (await getGithubProjects(locale, t)).find(p => p.link.endsWith(`/${slug}`));
+  return { t, resources, project };
 });
 
 export async function generateMetadata({ params }: { params: any }): Promise<Metadata> {
   const { locale, slug } = await params
-  const { projects } = await loadProjects(locale);
-  const Project = projects.find(p => p.link.endsWith(`/${slug}`))
-  if (!Project) return {}
-  return pageMetadata({ locale, path: `/projects/${slug}`, title: Project.title, description: Project.descriptionShort, image: Project.logo })
+  const { project } = await loadProject(locale, slug);
+  if (!project) return {}
+  return pageMetadata({ locale, path: project.link, title: project.title, description: project.descriptionShort, image: project.logo })
 }
 
 export default async function ProjectPage({ params }: { params: any }) {
   const { locale, slug } = await params
-  const { t, resources, projects: Projects } = await loadProjects(locale);
-
-  const Project = Projects.find(p => p.link.endsWith(`/${slug}`))
-  if (!Project) notFound()
+  const { t, resources, project } = await loadProject(locale, slug);
+  if (!project) notFound()
     
   return (
       <TranslationsProvider
@@ -42,7 +40,7 @@ export default async function ProjectPage({ params }: { params: any }) {
         locale={locale}
         resources={resources}
       >
-        <ProjectPageTemplate object={Project} t={t} params={{locale: locale}}/>
+        <ProjectPageTemplate object={project} t={t} params={{locale: locale}}/>
       </TranslationsProvider>
     )
 }

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!StringArt) return {};
   return pageMetadata({
     locale,
-    path: "/projects/string_art",
+    path: StringArt.link,
     title: StringArt.title,
     description: locale === "es" ? StringArt.search.description.es : StringArt.search.description.en,
   });
