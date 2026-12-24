@@ -37,6 +37,7 @@ export default async function Footer({ params }: { params: { locale: string } })
       description: t("preview.linkedin.description"),
       meta: t("preview.linkedin.meta"),
       avatarSrc: CONFIG.portraitSrc,
+      bannerSrc: CONFIG.linkedinBannerSrc,
     },
     github: {
       title: t("preview.github.title"),

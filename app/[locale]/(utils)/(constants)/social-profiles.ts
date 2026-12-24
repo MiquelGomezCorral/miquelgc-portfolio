@@ -7,8 +7,8 @@ export const socialProfilesTag = "social-profiles"
 type GithubProfile = { repos: number; followers: number; avatarUrl: string }
 type YoutubeChannel = { subscribers: number | null; videos: number; avatarUrl: string; bannerUrl: string | null }
 
-// The middle half of YouTube's desktop banner band at 640x212: the card's 320x104 box at 2x.
-const YOUTUBE_BANNER_CROP = "=w640-fcrop64=1,40005a57bfffa5a8-k-c0xffffffff-no-nd-rj"
+// The full width of YouTube's 16:9 banner picture, centred, at 640x208: the card's 320x104 box at 2x.
+const YOUTUBE_BANNER_CROP = "=w640-fcrop64=1,00003611ffffc9ee-k-c0xffffffff-no-nd-rj"
 
 function httpsUrl(value: unknown): string | null {
   return typeof value === "string" && value.startsWith("https://") ? value : null
