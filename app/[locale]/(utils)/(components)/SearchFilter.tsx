@@ -43,8 +43,6 @@ const buttonBase = "rounded-full px-4 py-1 text-xs border transition-colors"
 // The 26 px chip keeps its look and gets a 40 px tap area below desktop
 const tapArea = "max-lg:relative after:absolute after:inset-x-0 after:-inset-y-2 lg:after:hidden"
 const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-miquel-blue-400"
-// Phosphor funnel-simple, regular weight
-const FUNNEL = "M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z"
 
 export function SearchFilter<T>({ items, locale, fields, facets, placeholder, stopWords = [], debounceMs = 0, fuzzyWeight = 0, fuzzyDistance = 1, controls, render }: SearchFilterProps<T>) {
   const [query, setQuery] = useState("")
@@ -107,7 +105,9 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
                 open ? "bg-miquel-black-300" : "bg-miquel-black-500", focusRing)}
             >
               {/* With the count, the icon would push the button onto a second line on narrow phones */}
-              <Glyph path={FUNNEL} size={20} className={cn(active.length > 0 && "hidden min-[390px]:block")} />
+              <span aria-hidden className={cn("shrink-0", active.length > 0 && "hidden min-[390px]:block")}>
+                <Icon src="funnel-simple" type="white" width={20} height={20} />
+              </span>
               <span>{t("filters")}{active.length > 0 && ` (${active.length})`}</span>
             </button>
           </div>
@@ -155,10 +155,6 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
       {render(shown, filtering)}
     </>
   )
-}
-
-function Glyph({ path, size, className }: { path: string, size: number, className?: string }) {
-  return <svg width={size} height={size} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" className={className}><path d={path} /></svg>
 }
 
 function passesFacets<T>(item: T, facets: SearchFacet<T>[], selected: Record<string, string[]>) {
