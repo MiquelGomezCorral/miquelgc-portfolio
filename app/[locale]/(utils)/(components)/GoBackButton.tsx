@@ -1,16 +1,16 @@
 "use client"
 import cn from 'classnames';
 import { useRouter } from "next/navigation";
-import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
+import { useBrowserPathname, useLocalePrefix } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
 import { Icon } from '@/app/[locale]/(utils)/(components)/Icons';
 
 export function GoBackButton(){
 	const router = useRouter()
 	const pathname = useBrowserPathname()
-	const localePrefix = pathname.startsWith("/es") ? "/es" : ""
+	const localePrefix = useLocalePrefix()
 	const landingPath = localePrefix || "/"
 	const projectsPath = `${localePrefix}/projects`
-	const isLanding = pathname === "/" || pathname === "/es"
+	const isLanding = pathname === landingPath
 	const isProjectsDetail = pathname.startsWith(`${projectsPath}/`)
 
 	const goBack = () => {

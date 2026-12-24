@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useBrowserPathname } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
+import { useBrowserPathname, useLocalePrefix } from "@/app/[locale]/(utils)/(functions)/useBrowserPathname";
 import cn from 'classnames';
 import { useTranslation } from "react-i18next";
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
@@ -13,8 +13,9 @@ import { TechnologyMarquee } from "@/app/[locale]/(utils)/(components)/Technolog
 
 export function Project({ object, disabled, seeMore, descriptionBelow, linkGit = false }: { object: ProjectType, disabled?: boolean, seeMore?: boolean, descriptionBelow?: boolean, linkGit?: boolean }) {
   const pathname = useBrowserPathname()
-  const fromProjects = pathname === "/projects" || pathname === "/es/projects"
-  const projectLink = fromProjects ? `${object.link}?from=projects` : object.link
+  const localePrefix = useLocalePrefix()
+  const fromProjects = pathname === `${localePrefix}/projects`
+  const projectLink = `${localePrefix}${object.link}${fromProjects ? "?from=projects" : ""}`
   const cardLink = linkGit ? object.github : projectLink
   const linkTarget = linkGit ? "_blank" : undefined
   const linkRel = linkGit ? "noopener noreferrer" : undefined

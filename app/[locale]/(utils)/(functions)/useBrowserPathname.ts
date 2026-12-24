@@ -1,4 +1,4 @@
-import { usePathname } from "next/navigation"
+import { useParams, usePathname } from "next/navigation"
 import i18nConfig from "@/i18nConfig"
 
 const defaultLocalePrefix = new RegExp(`^/${i18nConfig.defaultLocale}(?=/|$)`)
@@ -9,4 +9,10 @@ const defaultLocalePrefix = new RegExp(`^/${i18nConfig.defaultLocale}(?=/|$)`)
  */
 export function useBrowserPathname() {
   return usePathname().replace(defaultLocalePrefix, "") || "/"
+}
+
+/** "/es" on a Spanish page, "" on an English one. Internal links start with it to keep the language. */
+export function useLocalePrefix() {
+  const { locale } = useParams<{ locale: string }>()
+  return locale === i18nConfig.defaultLocale ? "" : `/${locale}`
 }
