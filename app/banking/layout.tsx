@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/globals.css";
+
+// Keep out of search. Do not list these pages in the sitemap, robots.txt or llms.txt.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function BankingLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (

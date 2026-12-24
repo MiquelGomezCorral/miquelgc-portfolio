@@ -2,6 +2,7 @@ class Configuration {
   constructor(
     // =============== General ===============
     public version = "1.6.4",
+    public siteUrl = "https://miquelgc.net",
 
     public debounceTime = 300, // ms
     public debounceTimeShort = 100, // ms

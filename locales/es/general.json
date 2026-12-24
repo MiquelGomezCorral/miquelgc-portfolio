@@ -4,5 +4,12 @@
     "copied": "Copiado en el portapapeles: ",
     "copied-error": "Error al copiar el texto: ",
 
-    "youFoundMe": "¡ME HAS PILLADO AAAHH!"
+    "youFoundMe": "¡ME HAS PILLADO AAAHH!",
+
+    "seo": {
+        "home_title": "Miquel Gómez Corral | Ingeniero de IA y Machine Learning",
+        "home_description": "Miquel Gómez Corral es ingeniero de IA y Machine Learning en Valencia (España): visión por computador, LLMs, sistemas RAG y agentes. Proyectos, experiencia y estudios.",
+        "projects_title": "Proyectos",
+        "projects_description": "Proyectos de IA, machine learning y software de Miquel Gómez Corral: visión por computador, aprendizaje por refuerzo, agentes LLM y demos interactivas, con código y explicaciones."
+    }
 }

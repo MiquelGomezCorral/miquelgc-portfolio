@@ -1,0 +1,15 @@
+# Miquel Gómez Corral
+
+> AI & Machine Learning Engineer based in Valencia, Spain. He works on computer vision,
+> LLMs, RAG systems and agents. This site is his personal portfolio.
+
+## Pages
+
+- [Home](https://miquelgc.net/): profile, experience, studies, certifications, technologies
+- [Projects](https://miquelgc.net/projects): every project with a description and a link to its code
+- [Inicio, en español](https://miquelgc.net/es)
+
+## Profiles
+
+- [GitHub](https://github.com/MiquelGomezCorral/)
+- [LinkedIn](https://www.linkedin.com/in/miquel-gomez-corral/)
