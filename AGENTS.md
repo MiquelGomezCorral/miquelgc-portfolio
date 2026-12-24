@@ -57,6 +57,7 @@ rm -rf .next && bun dev   # full wipe + restart (Linux)
 - Custom CSS in `styles/globals.css`: `.miquel-opacity`, `.miquel-transition`, `.bg-miquel-gradient`, loader animations (`.loader-blob`, `.loader-circle`), `.animate-float`.
 - **Framer Motion** for animations, **canvas-confetti** for confetti, **EmailJS** for contact form.
 - **Toast notifications** via `useToastStore` (Zustand) — use `useToastStore.getState().addToast(msg, 'success'|'error'|'info')`. `<ToastContainer />` mounted in root layout.
+- **Icons** are `.svg` files in the icon set, `public/assets/icons/{white,color,tech-white,country}/`, drawn with the `Icon` component (`app/[locale]/(utils)/(components)/Icons.tsx`: `src` is the file name, `type` the folder). No `<svg>` markup or path strings in components. New icons are Phosphor Icons or simple edits of them.
 
 ## Git workflow
 
