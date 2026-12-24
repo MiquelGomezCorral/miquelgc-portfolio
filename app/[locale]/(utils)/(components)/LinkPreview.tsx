@@ -110,7 +110,7 @@ function CardContent({ kind, card }: { kind: LinkPreviewKind; card: LinkPreviewC
           {bannerSrc && <CardPicture src={bannerSrc} {...bannerSize} className="size-full object-cover" />}
         </div>
         <div className="flex flex-col items-start gap-2.5 px-4 pb-4 [@media(max-height:700px)]:flex-row [@media(max-height:700px)]:flex-wrap [@media(max-height:700px)]:items-center [@media(max-height:700px)]:pt-4 [@media(max-height:700px)]:[&>div]:flex-1 [@media(max-height:700px)]:[&>div~*]:basis-full">
-          {avatarSrc && <CardPicture src={avatarSrc} {...avatarSize} className="relative -mt-11 size-20 rounded-2xl border-4 border-miquel-black-400 bg-miquel-black-400 object-cover [@media(max-height:700px)]:mt-0 [@media(max-height:700px)]:border-0" />}
+          {avatarSrc && <CardPicture src={avatarSrc} {...avatarSize} className="-mt-11 size-20 rounded-2xl border-4 border-miquel-black-400 bg-miquel-black-400 object-cover [@media(max-height:700px)]:mt-0 [@media(max-height:700px)]:border-0" />}
           {heading}
           {text}
           {meta && <p className="text-xs text-miquel-white-500">{meta}</p>}
@@ -152,7 +152,6 @@ function CvPage({ name, section }: { name: string; section: string }) {
         <div className="ml-1 flex flex-col gap-2 border-l-2 border-miquel-white-500 pl-2.5">
           <CvEntry dot="bg-miquel-green-400" bars={["w-4/5", "w-[45%]"]} />
           <CvEntry dot="bg-miquel-blue-400" bars={["w-[70%]", "w-[45%]"]} />
-          <CvEntry dot="bg-miquel-white-500" bars={["w-3/5"]} />
         </div>
       </div>
     </div>
@@ -169,5 +168,5 @@ function CvEntry({ dot, bars }: { dot: string; bars: string[] }) {
 }
 
 function CvBar({ className }: { className: string }) {
-  return <div className={cn("h-[5px] flex-none rounded-full bg-miquel-white-500", className)} />
+  return <div className={cn("h-[5px] rounded-full bg-miquel-white-500", className)} />
 }
