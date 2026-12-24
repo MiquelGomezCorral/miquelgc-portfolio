@@ -150,14 +150,10 @@ function CardContent({ kind, card }: { kind: LinkPreviewKind; card: LinkPreviewC
 function CardPicture({ src, width, height, className }: { src: string; width: number; height: number; className?: string }) {
   // A picture that fails turns invisible, not removed: its box stays, so the text does not move.
   const [failed, setFailed] = useState(false)
-  const classes = cn(className, failed && "invisible")
-  const onError = () => setFailed(true)
-  if (src.startsWith("/"))
-    return <Image src={src} alt="" width={width} height={height} loading="eager" className={classes} onError={onError} />
-
+  // Service pictures are used as they are (no optimizer, no host list).
   // No referrer: YouTube's picture servers answer 429 to a request that names a localhost page.
-  // eslint-disable-next-line @next/next/no-img-element -- service pictures keep one address: no optimizer variants, no host list
-  return <img src={src} alt="" width={width} height={height} loading="eager" referrerPolicy="no-referrer" className={classes} onError={onError} />
+  return <Image src={src} alt="" width={width} height={height} loading="eager" unoptimized={!src.startsWith("/")}
+    referrerPolicy="no-referrer" className={cn(className, failed && "invisible")} onError={() => setFailed(true)} />
 }
 
 // The top half of a drawn CV page: a picture of the PDF would go stale.
