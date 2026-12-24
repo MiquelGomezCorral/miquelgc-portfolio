@@ -1,7 +1,7 @@
 class Configuration {
   constructor(
     // =============== General ===============
-    public version = "1.7.0",
+    public version = "1.7.1",
     public siteUrl = "https://miquelgc.net",
 
     public debounceTime = 300, // ms
