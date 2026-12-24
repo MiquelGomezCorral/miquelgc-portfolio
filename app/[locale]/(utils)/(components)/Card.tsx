@@ -61,7 +61,7 @@ export function Card({ object }: { object: CardType }) {
                     className="opacity-0 group-hover/li:opacity-100 transition-opacity duration-300 lg:block hidden -translate-y-1"
                   />
                 </h2>
-                <i className="text-xl flex">{object.company}</i>
+                <i className="text-xl">{object.company}</i>
               </header>
               <span className="flex w-full gap-x-4 max-md:flex-wrap">
                 <p className="opacity-50">{object.date} </p>
