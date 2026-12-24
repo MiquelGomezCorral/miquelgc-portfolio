@@ -1,5 +1,6 @@
 
 import { Foto } from "@/app/[locale]/(utils)/(components)/Foto";
+import { LinkPreviewTrigger } from "@/app/[locale]/(utils)/(components)/LinkPreview";
 import { DownloadCV } from "@/app/[locale]/(utils)/(components)/Utils";
 import GlowingText from "@/app/[locale]/(utils)/(components)/GlowingText";
 import { WritingText } from "@/app/[locale]/(utils)/(components)/TypingText";
@@ -50,38 +51,48 @@ export default async function InfoSection({ params }: { params: { locale: string
 
 
         <footer className="flex flex-wrap justify-center xl:justify-start gap-4">
-          <DownloadCV>
-            <IconGlowingButton
-              src="download-document" title={Curriculum}
+          <LinkPreviewTrigger kind="cv">
+            <DownloadCV>
+              <IconGlowingButton
+                src="download-document" title={Curriculum}
+                width={20} height={20}
+                text={CurriculumSiglas}
+                solid
+              />
+            </DownloadCV>
+          </LinkPreviewTrigger>
+          <LinkPreviewTrigger kind="email">
+            <IconGlowingCopy
+              src="email" title={Email}
               width={20} height={20}
-              text={CurriculumSiglas}
-              solid
+              copyText={Email}
+              text={Email}
             />
-          </DownloadCV>
-          <IconGlowingCopy
-            src="email" title={Email}
-            width={20} height={20}
-            copyText={Email}
-            text={Email}
-          />
-          <IconGlowingLink
-            src="linkedin" title={Linkedin}
-            width={20} height={20}
-            link={LinkedinLink}
-            blank
-          />
-          <IconGlowingLink
-            src="github" title={Github}
-            width={20} height={20}
-            link={GithubLink}
-            blank type="tech-white"
-          />
-          <IconGlowingLink
-            src="youtube" title={Youtube}
-            width={20} height={20}
-            link={YoutubeLink}
-            blank type="white"
-          />
+          </LinkPreviewTrigger>
+          <LinkPreviewTrigger kind="linkedin">
+            <IconGlowingLink
+              src="linkedin" title={Linkedin}
+              width={20} height={20}
+              link={LinkedinLink}
+              blank
+            />
+          </LinkPreviewTrigger>
+          <LinkPreviewTrigger kind="github">
+            <IconGlowingLink
+              src="github" title={Github}
+              width={20} height={20}
+              link={GithubLink}
+              blank type="tech-white"
+            />
+          </LinkPreviewTrigger>
+          <LinkPreviewTrigger kind="youtube">
+            <IconGlowingLink
+              src="youtube" title={Youtube}
+              width={20} height={20}
+              link={YoutubeLink}
+              blank type="white"
+            />
+          </LinkPreviewTrigger>
         </footer>
       </aside>
     </section>

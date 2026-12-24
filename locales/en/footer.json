@@ -18,5 +18,30 @@
     "alerts":{
         "success":"Email sent successfully! I will email you back as soon as possible. ;)",
         "failed":"🚫The email could no be sent due to an error!🚫 I am sorry but you will have to do it by normal email. :("
+    },
+    "preview": {
+        "linkedin": {
+            "title": "AI Engineer at Vidext",
+            "description": "MSc in Artificial Intelligence and two years in industry. I build machine-learning models and LLM agents.",
+            "meta": "Valencia, Spain"
+        },
+        "github": {
+            "title": "GitHub",
+            "description": "The code behind my projects: computer vision, reinforcement learning, agents and this site."
+        },
+        "youtube": {
+            "title": "YouTube",
+            "description": "Coding videos: projects, experiments and what I learn on the way."
+        },
+        "cv": {
+            "description": "Click to download.",
+            "format": "PDF · English",
+            "skeletonName": "Miquel Gómez",
+            "skeletonSection": "Experience"
+        },
+        "email": {
+            "title": "Email",
+            "description": "Click to copy the address."
+        }
     }
 }

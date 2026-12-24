@@ -10,6 +10,12 @@
 Each decision: date, what was decided, what was rejected, why.
 
 ## Entries
+### 2026-12-23 — Contact link previews: one shared card, numbers refreshed nightly
+- **Chosen:** The contact links (CV, email, LinkedIn, GitHub, YouTube) show a Base UI Preview Card shared by every link (`LinkPreview.tsx`), mounted once in the footer. GitHub and YouTube numbers and picture addresses are read when a page is built and cached under the `social-profiles` tag; the nightly `/api/revalidate` job drops the tag and the first page built afterwards reads them once. A service that cannot be read falls back to written text. Devices without hover get no card.
+- **Rejected:** A hand-built card on a positioning library, one card per link, a fetch on each visit or on hover, timed revalidation, a picture of the CV PDF.
+- **Why:** The owner asked for the reference site's component, one card that glides between links, real numbers that are preloaded, and at most one refresh a day through the existing cron.
+- **Locked.** Pages under `[locale]` stay prebuilt; no read of GitHub or YouTube outside a page build; each link's click action, key action and place in the Tab order stay as they were. Keyboard focus on a link also shows the card and Escape closes it; the card adds no Tab stop of its own.
+
 ### 2026-06-20 — Technologies use category-based grouping, not star ratings
 - **Chosen:** Tech categories: `languages`, `tools`, `data`, `ai`, `others`. Each technology belongs to one or more categories.
 - **Rejected:** Per-tech star rating system, single-category assignment.
