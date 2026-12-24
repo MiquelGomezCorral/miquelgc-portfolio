@@ -5,17 +5,29 @@ import Image from "next/image";
 import confetti from 'canvas-confetti';
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
 
+const MAX_PARTICLES = 300;
+const BURST = 100;
+const MIN_BURST = 8;
+const TICKS = 150;
+const LIFETIME_MS = (TICKS * 1000) / 60;
+
 export function Foto() {
   const sectionRef = useRef<HTMLDivElement>(null);
-
+  const activeRef = useRef(0);
   const handleClick = () => {
     if (sectionRef.current) {
       const rect = sectionRef.current.getBoundingClientRect();
       const x = (rect.left + rect.right) / 2;
       const y = (rect.top + rect.bottom) / 2;
 
+      const count = Math.max(MIN_BURST, Math.round(BURST * (1 - activeRef.current / MAX_PARTICLES)));
+      activeRef.current += count;
+      setTimeout(() => { activeRef.current -= count; }, LIFETIME_MS);
+
+
       confetti({
-        particleCount: 100,
+        particleCount: count,
+        ticks: TICKS,
         spread: 80,
         origin: {
           x: x / window.innerWidth, // X position in relative percentage
