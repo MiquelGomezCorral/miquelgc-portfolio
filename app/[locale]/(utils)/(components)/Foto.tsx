@@ -29,7 +29,7 @@ export function Foto() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-0 flex justify-center w-full max-w-[400px] lg:min-w-[300px] aspect-square hover:cursor-pointer active:scale-95 active:duration-75 transition-[transform]"
+      className="relative z-0 flex justify-center w-28 lg:w-full max-w-[400px] lg:min-w-[300px] aspect-square hover:cursor-pointer active:scale-95 active:duration-75 transition-[transform]"
       onClick={handleClick}
     >
       <div className="absolute z-10 bg-miquel-blue-400 rounded-full blur-md w-full h-full" />
@@ -37,7 +37,7 @@ export function Foto() {
         src={CONFIG.portraitSrc}
         alt="Miquel Gómez Corral"
         fill
-        sizes="(max-width: 768px) 100vw, 50vw"
+        sizes="(min-width: 1024px) 50vw, 112px"
         className="z-20 rounded-full bg-miquel-blue-400 object-cover"
       />
     </section>

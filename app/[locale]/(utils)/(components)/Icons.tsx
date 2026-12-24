@@ -40,8 +40,8 @@ export function IconGlowingButton({ solid, ...props}: IconGlowingProps){
   return(
     <button className="relative transition-transform duration-300 active:duration-75 active:scale-95">
       <div className="absolute rounded-full flex h-full w-full bg-miquel-blue-400/50 blur-md" />
-      <div className={cn(`relative gap-2 text-xs flex items-center rounded-full p-2 transition-colors duration-300`,
-        {'px-4': props.text},
+      <div className={cn(`relative gap-2 text-xs flex items-center rounded-full p-2 transition-colors duration-300 max-lg:min-h-11 max-lg:min-w-11 max-lg:justify-center`,
+        {'px-4 max-lg:px-2.5': props.text},
         {'border border-miquel-blue-400 bg-miquel-black-500 hover:bg-miquel-black-300 group-hover:bg-miquel-black-300 active:bg-miquel-black-700': !solid},
         {'bg-miquel-blue-400 hover:bg-miquel-blue-500 group-hover:bg-miquel-blue-500 active:bg-miquel-blue-700': solid},
       )}>
@@ -139,7 +139,7 @@ export interface IconProps {
   height?: number, 
   src: string, 
   title?: string,
-  text?: string,
+  text?: React.ReactNode,
   disable?: boolean
   hover?: boolean
   type?: "white" | "color" | "country" | "tech-white"

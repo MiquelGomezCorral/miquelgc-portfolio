@@ -50,20 +50,20 @@ export default async function Footer({ params }: { params: { locale: string } })
   }
   return (
     <footer id="footer" className={
-      "pt-10 pb-20 w-full grid md:grid-rows-1 md:grid-cols-11 grid-cols-1 place-items-center gap-4 max-w-[120rem] px-4 md:px-10 xl:px-48 2xl:px-64"
+      "pt-10 pb-20 w-full grid lg:grid-rows-1 lg:grid-cols-11 grid-cols-1 place-items-center gap-4 max-w-[120rem] px-4 md:px-10 xl:px-48 2xl:px-64"
     }>
 
-      <section className="md:col-span-4 flex md:justify-start justify-center items-center">
+      <section className="lg:col-span-4 flex lg:justify-start justify-center items-center">
         <div className="flex flex-col items-center justify-center gap-6 p-4">
-          <header className="flex flex-col md:items-start items-center gap-2">
-            <h1 className="flex gap-1 text-4xl font-bold text-nowrap">
-              {t("contact")}<GlowingText bold>!</GlowingText>
+          <header className="flex flex-col lg:items-start items-center gap-2 max-lg:text-center">
+            <h1 className="sm:flex gap-1 text-4xl font-bold max-sm:text-balance sm:text-nowrap">
+              {t("contact")}<GlowingText bold className="max-sm:inline max-sm:ml-1">!</GlowingText>
             </h1>
             <p className="opacity-70 text-pretty">{t("shy")}</p>
           </header>
 
-          {/* md: one column as wide as the longest link, so no preview card covers a link. */}
-          <nav className="flex flex-col gap-4  md:items-stretch items-center w-full md:w-fit md:self-start">
+          {/* One column as wide as the longest link: the icons line up, and from lg no preview card covers a link. */}
+          <nav className="flex flex-col gap-4 items-stretch w-fit lg:self-start">
             <LinkPreviewTrigger kind="cv" side="right" className={linkOnly}>
               <DownloadCV className='active:scale-95 active:duration-75'>
                 <Icon
@@ -123,19 +123,19 @@ export default async function Footer({ params }: { params: { locale: string } })
         </div>
       </section>
 
-      <section className="md:col-start-5 md:col-span-2 w-full h-full md:flex hidden flex-col items-center justify-end gap-2 md:pb-16 ">
+      <section className="lg:col-start-5 lg:col-span-2 w-full h-full lg:flex hidden flex-col items-center justify-end gap-2 lg:pb-16 ">
         <ArrowUp />
       </section>
 
-      <section className="md:col-span-4 md:col-start-8 w-full h-full max-w-[30rem]">
+      <section className="lg:col-span-4 lg:col-start-8 w-full h-full max-w-[30rem]">
         <FormSendEmail/>
       </section>
 
-      <section className="w-full h-full flex md:hidden flex-col items-center justify-end gap-2 pt-10">
+      <section className="w-full h-full flex lg:hidden flex-col items-center justify-end gap-2 pt-10">
         <ArrowUp />
       </section>
 
-      <p className="md:col-span-10 flex items-start justify-center gap-1 pt-4 text-xs text-miquel-white-200 opacity-50">
+      <p className="lg:col-span-10 flex items-start justify-center gap-1 pt-4 text-xs text-miquel-white-200 opacity-50">
         <Icon src="copyright" title="Copyright" width={12} height={12} />
         {CopyrighYear} {FullName}
       </p>
