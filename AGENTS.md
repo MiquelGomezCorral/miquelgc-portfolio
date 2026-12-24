@@ -63,6 +63,12 @@ rm -rf .next && bun dev   # full wipe + restart (Linux)
 - `main` = production, `develop` = active development.
 - Merge: `develop` → `main` → push → switch back to `develop`.
 - `setup/merge.sh` automates this (local use only, no CI).
+- Every ship raises `version` in `configuration.tsx` in its own commit, `release: version X.Y.Z`; fixes only is a patch step.
+- A push to `main` is the deploy. Wait for it on the commit's Vercel status on GitHub, then fetch the live page once; polling the site gets a 403 "Security Checkpoint" from Vercel.
+
+## Local GitHub data
+
+The dev server keeps GitHub answers in `.next/cache/fetch-cache/` for a year and nothing refreshes them locally. To refresh, with `bun dev` running, call `GET http://localhost:3000/api/revalidate` with `Authorization: Bearer <CRON_SECRET from .env>`, then open `/projects` once. Never print the secret.
 
 ## Search data (SEO and AI assistants)
 
@@ -76,7 +82,7 @@ it goes stale without anyone noticing: update it when the owner's profile change
 | New skills or focus | `PROFILE.knowsAbout` in `seo.ts`; `seo.home_description` and `seo.projects_description` in both locales; `public/llms.txt` |
 | Company | `PROFILE.worksFor` in `seo.ts` |
 | Degree or university | `PROFILE.alumniOf` in `seo.ts` |
-| Portrait | `PROFILE.image` in `seo.ts`; it must be a committed file under `public/` |
+| Portrait | `portraitSrc` in `configuration.tsx` (the page and the search data both read it); it must be a committed file under `public/` |
 | City | `PROFILE.address` in `seo.ts`; the two `seo.home_description` texts; `public/llms.txt` |
 | GitHub or LinkedIn link | `GithubLink`, `LinkedinLink` in `constants.text.d.tsx`; `public/llms.txt` |
 | Projects list title | `seo.projects_title` in `locales/{en,es}/general.json` |
