@@ -8,7 +8,7 @@ const PROFILE = {
   name: FullName,
   alternateName: "Miquel Gómez",
   jobTitle: "AI & Machine Learning Engineer",
-  image: "/assets/miquel/Vidext_cutout.webp",
+  image: CONFIG.portraitSrc,
   address: { addressLocality: "Valencia", addressCountry: "ES" },
   alumniOf: [
     { name: "Universitat Politècnica de València", url: "https://www.upv.es/" },
