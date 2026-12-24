@@ -6,7 +6,7 @@
     "hf": {
         "title": "Reinforcement Learning",
         "company": "Hugging Face",
-        "date": "Ago 2025",
+        "date": "Aug 2025",
         "place": "Online",
         "description": "Course covering **Deep Reinforcement Learning** from beginner to expert. Explores theory and practice using libraries like **Stable Baselines3** and **CleanRL**, training agents in unique gym (**Gymnasium**) environments and publishing them on the **HuggingFace Hub**."
     },

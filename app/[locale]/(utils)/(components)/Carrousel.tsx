@@ -125,7 +125,7 @@ interface CarrouselProps{
 export function Carrousel({scrollContainerRef, scrollSlider,  children }: CarrouselProps){
 	return(
 		<div 
-			className="grid grid-flow-col md:auto-cols-[minmax(45rem,1fr)] auto-cols-[minmax(25rem,1fr)] gap-2 w-full h-full overflow-x-scroll"
+			className="grid grid-flow-col auto-cols-[minmax(min(25rem,100%),1fr)] md:auto-cols-[minmax(min(45rem,100%),1fr)] gap-2 w-full h-full overflow-x-scroll"
 			ref={scrollContainerRef}
 			onScroll={scrollSlider}
 		>

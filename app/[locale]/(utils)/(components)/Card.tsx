@@ -29,7 +29,7 @@ export function Card({ object }: { object: CardType }) {
 
     return(
       <li className={cn(
-        "group/li md:w-[45rem] w-[25rem] h-full rounded-xl gap-4 p-4 flex flex-col justify-between list-none transition-[background-color] duration-300",
+        "group/li w-[min(25rem,100%)] md:w-[min(45rem,100%)] h-full rounded-xl gap-4 p-4 flex flex-col justify-between list-none transition-[background-color] duration-300",
         current ? "hover:bg-miquel-green-900-a/20" : "hover:bg-miquel-black-500"
       )}>
         <main className="flex flex-col gap-4">
@@ -47,23 +47,24 @@ export function Card({ object }: { object: CardType }) {
               />
             </Link>
   
-            <aside className="flex flex-col justify-between"> 
+            <aside className="flex flex-col justify-between max-md:text-center max-lg:min-w-0"> 
               <header className="flex flex-col">
                 <h2 className="text-2xl text-balance flex items-end md:justify-start justify-center gap-3">
                   <Link href={object.link} target="_blank" className="opacity-90 hover:opacity-100 transition-opacity duration-300">
-                    <GlowingText bold nowrap color={current ? "green" : "blue"}>{object.title}</GlowingText>
+                    <GlowingText bold className="lg:whitespace-nowrap" color={current ? "green" : "blue"}>{object.title}</GlowingText>
                   </Link>
                   <IconLink
                     src="external-link" title={object.title}
                     width={25} height={25}
                     link={object.link}
                     blank
-                    className="opacity-0 group-hover/li:opacity-100 transition-opacity duration-300 md:block hidden -translate-y-1"
+                    className="opacity-0 group-hover/li:opacity-100 transition-opacity duration-300 lg:block hidden -translate-y-1"
                   />
                 </h2>
                 <i className="text-xl flex md:justify-start justify-center">{object.company}</i>
               </header>
-              <span className="flex w-full gap-4">
+              {/* Below md the pin icon hangs in the gap, so date and place texts share the card centre, on one line or two */}
+              <span className="flex w-full gap-4 max-md:flex-wrap max-md:justify-center max-md:gap-x-11 max-md:gap-y-0 max-md:[&>button]:-ml-7">
                 <p className="opacity-50">{object.date} </p>
                 <IconCopy
                   src="location-pin" title={object.place}

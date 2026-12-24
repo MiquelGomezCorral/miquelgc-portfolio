@@ -84,7 +84,7 @@ export function Project({ object, disabled, seeMore, descriptionBelow, linkGit =
         src="external-link" title={object.title}
         width={25} height={25}
         link={object.github} blank
-        className="opacity-0 group-hover/proyect:opacity-100 transition-opacity duration-300 -translate-y-1"
+        className="opacity-0 group-hover/proyect:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 -translate-y-1 max-lg:shrink-0"
       />
     </header>
   )
@@ -124,7 +124,7 @@ export function Project({ object, disabled, seeMore, descriptionBelow, linkGit =
   return (
     <li
       className={cn(
-        "relative grid grid-cols-1 lg:max-h-64 lg:grid-cols-12 gap-4 p-4 rounded-xl transition-[background-position,background-color,height,padding,filter] duration-300 group/proyect",
+        "relative grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-xl transition-[background-position,background-color,height,padding,filter] duration-300 group/proyect",
         rowTone,
         { "pt-1 h-16 overflow-hidden blur-sm": seeMore }
       )} // hover:scale-105

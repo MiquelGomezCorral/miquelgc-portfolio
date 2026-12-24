@@ -23,17 +23,17 @@ export function Section({id, title, iconName, link, classname, activeScale, ...p
 }
 
 const headerSizes = {
-  small: { text: "text-3xl", icon: 32 },
-  big: { text: "text-5xl", icon: 50 },
+  small: { text: "text-2xl sm:text-3xl", icon: 32, iconWidth: "[&_img]:w-6 sm:[&_img]:w-8" },
+  big: { text: "text-3xl sm:text-4xl lg:text-5xl", icon: 50, iconWidth: "[&_img]:w-8 sm:[&_img]:w-10 lg:[&_img]:w-[50px]" },
 }
 
 export function SectionHeader({title, iconName, adjustIcon, size = "big"}:{title: string, iconName: string, adjustIcon?: boolean, size?: keyof typeof headerSizes}){
-  const { text, icon } = headerSizes[size]
+  const { text, icon, iconWidth } = headerSizes[size]
 
   return(
     <header className={cn("w-full text-balance font-bold flex-col gap-4", text)}>{/*  border-b-2 border-b-miquel-white-200/50 */}
       <section className="flex w-full gap-4">
-        <GlowingText className="relative inline-block" adjust={adjustIcon}>
+        <GlowingText className={cn("relative inline-block shrink-0", iconWidth)} adjust={adjustIcon}>
           <Icon
             src={iconName}
             width={icon}
