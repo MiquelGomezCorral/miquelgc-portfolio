@@ -212,3 +212,41 @@ html {
 @keyframes l15{ 
   100%{transform: rotate(1turn)}
 }
+
+/* ============================================================
+                      REDUCED MOTION
+============================================================*/
+/* Marquees are paused, not removed, so the project image strip can still be dragged.
+   Every other CSS animation is off, which leaves its content in the resting state. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-marquee, .animate-marquee-vertical),
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation-play-state: paused !important;
+  }
+
+  /* The technology strip is cut at its edge: stopped, it scrolls by hand, without the repeated copies */
+  figure > :has(> .animate-marquee) {
+    overflow-x: auto;
+  }
+
+  /* Drawn inside the strip: the figure cuts what is outside */
+  figure > :has(> .animate-marquee):focus-visible {
+    outline: 2px solid oklch(65.5% 0.17 250.0);
+    outline-offset: -2px;
+  }
+
+  /* Not just paused: a pause set while the page is open would leave the start out of reach */
+  figure > :has(> .animate-marquee) > :first-child {
+    animation: none !important;
+  }
+
+  figure > :has(> .animate-marquee) > :nth-child(n+2) {
+    display: none;
+  }
+}

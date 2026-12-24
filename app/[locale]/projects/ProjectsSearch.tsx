@@ -114,7 +114,7 @@ export function ProjectsSearch({ main, others, locale }: { main: ProjectType[], 
           <button
             type="button"
             onClick={() => setSortDir(d => d === "asc" ? "desc" : "asc")}
-            className="p-2 rounded-full bg-miquel-blue-400 hover:bg-miquel-blue-500 transition-colors"
+            className="max-lg:h-11 max-lg:w-11 p-2 rounded-full bg-miquel-blue-400 hover:bg-miquel-blue-500 transition-colors"
           >
             <Icon src="chevron-down" type="white" width={20} height={20}
               className={cn("transition-transform duration-300", sortDir === "asc" && "rotate-180")} />

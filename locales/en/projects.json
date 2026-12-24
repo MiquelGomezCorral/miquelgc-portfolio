@@ -12,6 +12,9 @@
     "sort-relevancy": "Relevancy",
     "sort-time": "Time",
     "no-projects-filter": "No projects match the current filters.",
+    "filters": "Filters",
+    "clear": "Clear",
+    "remove-filter": "Remove filter",
     "others": {
         "title": "Other projects",
         "icon": "miscelanea"
