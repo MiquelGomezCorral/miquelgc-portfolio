@@ -95,7 +95,7 @@ export default function Header({sticky}: {sticky?: boolean}) {
       </div>
 
       <div
-        className={cn("lg:hidden z-app-overlay top-4 right-6 rounded-full p-2 w-11 h-11 flex justify-center items-center border bg-miquel-background drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,1)] transition-[background-color,transform] duration-300",
+        className={cn("lg:hidden z-app-overlay top-4 right-6 rounded-full w-11 h-11 flex justify-center items-center border bg-miquel-background drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,1)]",
         {"fixed": !sticky},
         {"sticky -translate-y-32 ml-auto": sticky}
           

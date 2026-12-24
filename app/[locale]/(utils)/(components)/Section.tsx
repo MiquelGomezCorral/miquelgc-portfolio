@@ -23,8 +23,8 @@ export function Section({id, title, iconName, link, classname, activeScale, ...p
 }
 
 const headerSizes = {
-  small: { text: "text-2xl sm:text-3xl", icon: 32, iconWidth: "[&_img]:w-6 sm:[&_img]:w-8" },
-  big: { text: "text-3xl sm:text-4xl lg:text-5xl", icon: 50, iconWidth: "[&_img]:w-8 sm:[&_img]:w-10 lg:[&_img]:w-[50px]" },
+  small: { text: "text-2xl sm:text-3xl", icon: 32, iconWidth: "max-sm:[&_img]:w-6" },
+  big: { text: "text-3xl sm:text-4xl lg:text-5xl", icon: 50, iconWidth: "max-sm:[&_img]:w-8 sm:max-lg:[&_img]:w-10" },
 }
 
 export function SectionHeader({title, iconName, adjustIcon, size = "big"}:{title: string, iconName: string, adjustIcon?: boolean, size?: keyof typeof headerSizes}){

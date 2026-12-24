@@ -64,7 +64,7 @@ export function Card({ object }: { object: CardType }) {
                 <i className="text-xl flex md:justify-start justify-center">{object.company}</i>
               </header>
               {/* Below md the pin icon hangs in the gap, so date and place texts share the card centre, on one line or two */}
-              <span className="flex w-full gap-4 max-md:flex-wrap max-md:justify-center max-md:gap-x-11 max-md:gap-y-0 max-md:[&>button]:-ml-7">
+              <span className="flex w-full md:gap-4 max-md:flex-wrap max-md:justify-center max-md:gap-x-11 max-md:[&>button]:-ml-7">
                 <p className="opacity-50">{object.date} </p>
                 <IconCopy
                   src="location-pin" title={object.place}
