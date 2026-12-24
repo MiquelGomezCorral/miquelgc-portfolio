@@ -5,12 +5,49 @@ import { CopyrighYear, Curriculum, Email, FullName, Github, GithubLink, Linkedin
 import { FormSendEmail } from "@/app/[locale]/(utils)/(components)/FormSendEmail";
 import GlowingText from "@/app/[locale]/(utils)/(components)/GlowingText";
 import { ArrowUp } from "@/app/[locale]/(utils)/(components)/ArrowUp";
+import { LinkPreviewCard, LinkPreviewTrigger, type LinkPreviewCardData, type LinkPreviewKind } from "@/app/[locale]/(utils)/(components)/LinkPreview";
+import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
 import initTranslations from "@/app/i18n";
 import { footerNameSpaces } from "@/app/[locale]/(utils)/(constants)/nameSpaces.d"
 
 const i18nNamespaces = footerNameSpaces
+// The wrapper anchors the card at the column's width; only the link inside takes the pointer.
+const linkOnly = "inline-flex pointer-events-none [&>*]:pointer-events-auto"
 export default async function Footer({ params }: { params: { locale: string } }) {
   const {t} = await initTranslations(params.locale, i18nNamespaces)
+  const cards: Record<LinkPreviewKind, LinkPreviewCardData> = {
+    cv: {
+      title: Curriculum,
+      handle: t("preview.cv.format"),
+      description: t("preview.cv.description"),
+      skeleton: { name: t("preview.cv.skeletonName"), section: t("preview.cv.skeletonSection") },
+    },
+    email: {
+      title: t("preview.email.title"),
+      handle: Email,
+      description: t("preview.email.description"),
+      avatarSrc: CONFIG.portraitSrc,
+    },
+    linkedin: {
+      title: t("preview.linkedin.title"),
+      handle: FullName,
+      description: t("preview.linkedin.description"),
+      meta: t("preview.linkedin.meta"),
+      avatarSrc: CONFIG.portraitSrc,
+    },
+    github: {
+      title: t("preview.github.title"),
+      handle: Github,
+      description: t("preview.github.description"),
+      avatarSrc: CONFIG.portraitSrc,
+    },
+    youtube: {
+      title: t("preview.youtube.title"),
+      handle: Youtube,
+      description: t("preview.youtube.description"),
+      avatarSrc: CONFIG.portraitSrc,
+    },
+  }
   return (
     <footer id="footer" className={
       "pt-10 pb-20 w-full grid md:grid-rows-1 md:grid-cols-11 grid-cols-1 place-items-center gap-4 max-w-[120rem] px-4 md:px-10 xl:px-48 2xl:px-64"
@@ -25,52 +62,63 @@ export default async function Footer({ params }: { params: { locale: string } })
             <p className="opacity-70 text-pretty">{t("shy")}</p>
           </header>
 
-          <nav className="flex flex-col gap-4  md:items-start items-center w-full">
-            <DownloadCV className='active:scale-95 active:duration-75'>
-              <Icon
-                src="download-document" title={Curriculum}
+          {/* md: one column as wide as the longest link, so no preview card covers a link. */}
+          <nav className="flex flex-col gap-4  md:items-stretch items-center w-full md:w-fit md:self-start">
+            <LinkPreviewTrigger kind="cv" side="right" className={linkOnly}>
+              <DownloadCV className='active:scale-95 active:duration-75'>
+                <Icon
+                  src="download-document" title={Curriculum}
+                  width={20} height={20}
+                  text={Curriculum}
+                  hover type={"color"} glowing
+                />
+              </DownloadCV>
+            </LinkPreviewTrigger>
+            <LinkPreviewTrigger kind="email" side="right" className={linkOnly}>
+              <IconCopy
+                src="email" title={Email}
                 width={20} height={20}
-                text={Curriculum}
-                hover type={"color"} glowing
+                copyText={Email}
+                text={Email}
+                type={"color"}
+                glowing
               />
-            </DownloadCV>
-            <IconCopy
-              src="email" title={Email}
-              width={20} height={20}
-              copyText={Email}
-              text={Email}
-              type={"color"}
-              glowing
-            />
-            <IconLink
-              src="linkedin" title={Linkedin}
-              width={20} height={20}
-              link={LinkedinLink}
-              text={Linkedin}
-              blank
-              type={"color"}
-              glowing
-            />
-            <IconLink
-              src="github" title={Github}
-              width={20} height={20}
-              link={GithubLink}
-              text={Github}
-              blank
-              type={"color"}
-              glowing
-              className="gap-2"
-            />
-            <IconLink
-              src="youtube" title={Youtube}
-              width={20} height={20}
-              link={YoutubeLink}
-              text={Youtube}
-              blank
-              type={"color"}
-              glowing
-              className="gap-2"
-            />
+            </LinkPreviewTrigger>
+            <LinkPreviewTrigger kind="linkedin" side="right" className={linkOnly}>
+              <IconLink
+                src="linkedin" title={Linkedin}
+                width={20} height={20}
+                link={LinkedinLink}
+                text={Linkedin}
+                blank
+                type={"color"}
+                glowing
+              />
+            </LinkPreviewTrigger>
+            <LinkPreviewTrigger kind="github" side="right" className={linkOnly}>
+              <IconLink
+                src="github" title={Github}
+                width={20} height={20}
+                link={GithubLink}
+                text={Github}
+                blank
+                type={"color"}
+                glowing
+                className="gap-2"
+              />
+            </LinkPreviewTrigger>
+            <LinkPreviewTrigger kind="youtube" side="right" className={linkOnly}>
+              <IconLink
+                src="youtube" title={Youtube}
+                width={20} height={20}
+                link={YoutubeLink}
+                text={Youtube}
+                blank
+                type={"color"}
+                glowing
+                className="gap-2"
+              />
+            </LinkPreviewTrigger>
           </nav>
         </div>
       </section>
@@ -91,6 +139,8 @@ export default async function Footer({ params }: { params: { locale: string } })
         <Icon src="copyright" title="Copyright" width={12} height={12} />
         {CopyrighYear} {FullName}
       </p>
+
+      <LinkPreviewCard cards={cards} />
 
     </footer>
   )

@@ -34,7 +34,7 @@ export function Foto() {
     >
       <div className="absolute z-10 bg-miquel-blue-400 rounded-full blur-md w-full h-full" />
       <Image
-        src="/assets/miquel/Vidext_cutout.webp"
+        src={CONFIG.portraitSrc}
         alt="Miquel Gómez Corral"
         fill
         sizes="(max-width: 768px) 100vw, 50vw"

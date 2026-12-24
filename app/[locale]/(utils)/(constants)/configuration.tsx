@@ -8,6 +8,7 @@ class Configuration {
     public shakingTime = 300, // ms
 
     // =============== General ===============
+    public portraitSrc = "/assets/miquel/Yo-edited.webp",
     public numProjectsLanding = 5,
     public projectOtherTag = "other" as const,
     public projectInteractiveTag = "interactive" as const,

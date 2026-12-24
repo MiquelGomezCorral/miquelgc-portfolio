@@ -12,6 +12,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@emailjs/browser": "^4.4.1",
     "canvas-confetti": "^1.9.3",
     "classnames": "^2.5.1",

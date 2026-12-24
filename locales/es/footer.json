@@ -18,5 +18,30 @@
     "alerts":{
         "success":"¡Email mandado con éxito! En cuanto pueda te contacto de vuelta. ;)",
         "failed":"🚫¡El mail no ha podido ser mandado por algún error!🚫 Lo siento pero te toca mandalor por email. :("
+    },
+    "preview": {
+        "linkedin": {
+            "title": "Ingeniero de IA en Vidext",
+            "description": "Máster en Inteligencia Artificial y dos años en la industria. Desarrollo modelos de machine learning y agentes LLM.",
+            "meta": "Valencia, España"
+        },
+        "github": {
+            "title": "GitHub",
+            "description": "El código de mis proyectos: visión por computador, aprendizaje por refuerzo, agentes y esta web."
+        },
+        "youtube": {
+            "title": "YouTube",
+            "description": "Vídeos de programación: proyectos, experimentos y lo que aprendo por el camino."
+        },
+        "cv": {
+            "description": "Haz clic para descargar.",
+            "format": "PDF · Español",
+            "skeletonName": "Miquel Gómez",
+            "skeletonSection": "Experiencia"
+        },
+        "email": {
+            "title": "Email",
+            "description": "Haz clic para copiar la dirección."
+        }
     }
 }
