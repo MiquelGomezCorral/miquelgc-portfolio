@@ -33,8 +33,7 @@ export function ProjectsSearch({ main, others, locale }: { main: ProjectType[], 
       })
     }else{
       return [...projects].sort((a, b) => {
-        const da = new Date(a.date ?? "").getTime(), db = new Date(b.date ?? "").getTime()
-        const va = isNaN(da) ? 0 : da, vb = isNaN(db) ? 0 : db
+        const va = projectDateRank(a), vb = projectDateRank(b)
         return sortDir === "asc" ? va - vb : vb - va
       })
     }
@@ -199,9 +198,22 @@ function FilteredProjects({ projects, emptyText, showYears }: { projects: Projec
   )
 }
 
+// `new Date()` reads Spanish months it does not know, such as "Dic", as January.
+const MONTH_BY_PREFIX: Record<string, number> = {
+  jan: 0, ene: 0, feb: 1, mar: 2, apr: 3, abr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, ago: 7, sep: 8, oct: 9, nov: 10, dec: 11, dic: 11,
+}
+
 function projectYear(project: ProjectType) {
-  const year = new Date(project.date ?? "").getFullYear()
-  return Number.isNaN(year) ? "" : String(year)
+  return project.date.match(/\d{4}/)?.[0] ?? ""
+}
+
+// "Dic 2026" as a count of months, so dates sort the same in every language. 0 without a year.
+function projectDateRank(project: ProjectType) {
+  const year = projectYear(project)
+  if (!year) return 0
+  const month = project.date.match(/[a-z]+/i)?.[0].slice(0, 3).toLowerCase() ?? ""
+  return Number(year) * 12 + (MONTH_BY_PREFIX[month] ?? 0)
 }
 
 function unique<T>(values: T[]) {
