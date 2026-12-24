@@ -37,5 +37,5 @@
 ## Boundaries
 - `locales/{en,es}/languages.json` — orphaned, not registered in `nameSpaces.d.tsx`
 - `setup/merge.sh` — local git automation, no CI usage
-- `app/api/revalidate/route.ts` — authenticated daily cron endpoint; compares cached and live GitHub project revisions and selectively invalidates cache tags
+- `app/api/revalidate/route.ts` — authenticated daily cron endpoint; drops the contact cards' `social-profiles` tag, then compares cached and live GitHub project revisions and selectively invalidates cache tags
 - `node_modules/`, `.next/` — generated artifacts, never commit

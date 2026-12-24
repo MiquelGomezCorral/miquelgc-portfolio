@@ -42,6 +42,12 @@
         "email": {
             "title": "Email",
             "description": "Click to copy the address."
+        },
+        "stats": {
+            "repositories": "repositories",
+            "followers": "followers",
+            "subscribers": "subscribers",
+            "videos": "videos"
         }
     }
 }

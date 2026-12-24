@@ -77,7 +77,7 @@ export function githubProjectTag(repo: string): string {
   return `github-project:${repo}`
 }
 
-const authHeaders: Record<string, string> = { Accept: "application/vnd.github+json" }
+export const authHeaders: Record<string, string> = { Accept: "application/vnd.github+json" }
 if (GH_TOKEN) authHeaders.Authorization = `Bearer ${GH_TOKEN}`
 
 function pick(f: I18nField, locale: Locale): string {
