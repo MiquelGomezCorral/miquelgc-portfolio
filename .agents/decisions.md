@@ -10,6 +10,13 @@
 Each decision: date, what was decided, what was rejected, why.
 
 ## Entries
+### 2026-12-24 — Phone and iPad layout below 1024 px
+- **Chosen:** Below 1024 px (phone, and iPad held upright) the site uses layouts made for a narrow screen; from 1024 px it stays as it was. One markup per section, rearranged with CSS breakpoints, never by reading the window width in JavaScript (pages are prebuilt). Hero: photo beside the name, C.V. button and four round icon buttons on one row. Technologies: one folding group per category. Projects filters: folded behind a "Filters" button that shows the active count; search and sort stay visible. Footer: stacked, contact links as one centred block. Section titles one or two Tailwind steps smaller; body text, logos, thumbnails and SVGs unchanged.
+- **Chosen:** The project image strip keeps moving by itself and can be dragged with finger or mouse. Drag lives in `DragStrip.tsx`, a wrapper around the unchanged `Marquee.tsx`; every other moving strip is untouched.
+- **Rejected:** Shrinking body text, logos or cards; a second set of components for phones; a large image viewer on tap; editing `Marquee.tsx`; choosing layouts in JavaScript by viewport.
+- **Why:** The owner found the phone page "just a verticalization of the desktop version", asked for real rearrangements while keeping what reads well, and asked not to risk the shared moving strip.
+- **Locked.** Do not edit `Marquee.tsx` for drag; do not change sizes from 1024 px up as a side effect of phone work; sizes are measured against the row, never `100vw`.
+
 ### 2026-12-23 — Contact link previews: one shared card, numbers refreshed nightly
 - **Chosen:** The contact links (CV, email, LinkedIn, GitHub, YouTube) show a Base UI Preview Card shared by every link (`LinkPreview.tsx`), mounted once in the footer. GitHub and YouTube numbers and picture addresses are read when a page is built and cached under the `social-profiles` tag; the nightly `/api/revalidate` job drops the tag and the first page built afterwards reads them once. A service that cannot be read falls back to written text. Devices without hover get no card.
 - **Rejected:** A hand-built card on a positioning library, one card per link, a fetch on each visit or on hover, timed revalidation, a picture of the CV PDF.
