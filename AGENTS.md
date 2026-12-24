@@ -34,6 +34,7 @@ rm -rf .next && bun dev   # full wipe + restart (Linux)
 - **Projects page**: `app/[locale]/projects/page.tsx` lists projects; `[slug]/page.tsx` renders individual project pages; several named subdirs (`string_art/`, `boids_simulator/`, etc.) have their own `page.tsx` entries as interactive canvases/visualizations.
 - **Path alias** `@/*` → project root (tsconfig.json).
 - **Every page under `[locale]` is prebuilt** per language (`generateStaticParams` in `app/[locale]/layout.tsx`); GitHub data refreshes through the cache tags dropped by `app/api/revalidate/route.ts`. Avoid `cookies()`, `headers()` or `searchParams` in these pages: they turn the page back into a per-visit render.
+- **Contact card numbers** (GitHub profile, YouTube channel) use the cache tag `social-profiles`: each authorised `/api/revalidate` call drops it, and the next page opened refreshes them. They need `YOUTUBE_API_KEY` in `.env`; without it the YouTube card shows text only. After adding the key, restart the server and call `/api/revalidate` (or rebuild); on Vercel, redeploy.
 - **Pathname in markup**: a prebuilt English page is rendered as `/en/...` while the browser shows no prefix. When what a component renders depends on the pathname, use `useBrowserPathname` (`(utils)/(functions)/useBrowserPathname.ts`), not `usePathname`.
 
 ### Key files

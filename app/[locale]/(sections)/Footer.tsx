@@ -7,6 +7,7 @@ import GlowingText from "@/app/[locale]/(utils)/(components)/GlowingText";
 import { ArrowUp } from "@/app/[locale]/(utils)/(components)/ArrowUp";
 import { LinkPreviewCard, LinkPreviewTrigger, type LinkPreviewCardData, type LinkPreviewKind } from "@/app/[locale]/(utils)/(components)/LinkPreview";
 import CONFIG from "@/app/[locale]/(utils)/(constants)/configuration";
+import { getSocialProfiles } from "@/app/[locale]/(utils)/(constants)/social-profiles";
 import initTranslations from "@/app/i18n";
 import { footerNameSpaces } from "@/app/[locale]/(utils)/(constants)/nameSpaces.d"
 
@@ -14,7 +15,9 @@ const i18nNamespaces = footerNameSpaces
 // The wrapper anchors the card at the column's width; only the link inside takes the pointer.
 const linkOnly = "inline-flex pointer-events-none [&>*]:pointer-events-auto"
 export default async function Footer({ params }: { params: { locale: string } }) {
-  const {t} = await initTranslations(params.locale, i18nNamespaces)
+  const [{t, i18n}, social] = await Promise.all([initTranslations(params.locale, i18nNamespaces), getSocialProfiles()])
+  const compactNumber = new Intl.NumberFormat(i18n.resolvedLanguage, { notation: "compact" })
+  const stat = (count: number, label: string) => ({ value: compactNumber.format(count), label })
   const cards: Record<LinkPreviewKind, LinkPreviewCardData> = {
     cv: {
       title: Curriculum,
@@ -39,13 +42,22 @@ export default async function Footer({ params }: { params: { locale: string } })
       title: t("preview.github.title"),
       handle: Github,
       description: t("preview.github.description"),
-      avatarSrc: CONFIG.portraitSrc,
+      avatarSrc: social.github?.avatarUrl ?? CONFIG.portraitSrc,
+      stats: social.github ? [
+        stat(social.github.repos, t("preview.stats.repositories")),
+        stat(social.github.followers, t("preview.stats.followers")),
+      ] : undefined,
     },
     youtube: {
       title: t("preview.youtube.title"),
       handle: Youtube,
       description: t("preview.youtube.description"),
-      avatarSrc: CONFIG.portraitSrc,
+      avatarSrc: social.youtube?.avatarUrl ?? CONFIG.portraitSrc,
+      bannerSrc: social.youtube?.bannerUrl ?? undefined,
+      stats: social.youtube ? [
+        ...(social.youtube.subscribers === null ? [] : [stat(social.youtube.subscribers, t("preview.stats.subscribers"))]),
+        stat(social.youtube.videos, t("preview.stats.videos")),
+      ] : undefined,
     },
   }
   return (

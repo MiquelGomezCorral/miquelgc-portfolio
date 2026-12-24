@@ -6,6 +6,7 @@ import {
   githubProjectTag,
   githubProjectsListTag,
 } from "@/app/[locale]/(utils)/(constants)/github-projects"
+import { socialProfilesTag } from "@/app/[locale]/(utils)/(constants)/social-profiles"
 
 type RevisionFailure = {
   repo: string
@@ -74,6 +75,8 @@ export async function GET(req: NextRequest) {
   if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) {
     return Response.json({ error: "Unauthorized" }, { status: 401 })
   }
+
+  revalidateTag(socialProfilesTag)
 
   try {
     const [cachedResult, currentResult] = await Promise.allSettled([
