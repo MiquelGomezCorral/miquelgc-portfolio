@@ -16,8 +16,9 @@ export function TechnologyExplorer() {
   const [query, setQuery] = useState("")
   const q = query.trim().toLowerCase()
 
-  const found = items.filter(it => !q || it.src.toLowerCase().includes(q)
-    || it.cats.some(c => t(`${c}.title`).toLowerCase().includes(q)))
+  const matches = (it: (typeof items)[number], cats: TechCategoryKey[]) =>
+    it.src.toLowerCase().includes(q) || cats.some(c => t(`${c}.title`).toLowerCase().includes(q))
+  const found = items.filter(it => matches(it, it.cats))
   const shown = found.filter(it => active === "all" || it.cats.includes(active))
 
   const toggle = (key: TechCategoryKey) =>
@@ -67,8 +68,7 @@ export function TechnologyExplorer() {
         <div className="flex flex-col gap-2">
           {KEYS.map(key => {
             // Per row: a chip stays for its own name or this row's title, not another of its categories
-            const chips = items.filter(it => it.cats.includes(key)
-              && (it.src.toLowerCase().includes(q) || t(`${key}.title`).toLowerCase().includes(q)))
+            const chips = items.filter(it => it.cats.includes(key) && matches(it, [key]))
             if (chips.length === 0) return null
             const isOpen = q !== "" || open.includes(key)
             return (

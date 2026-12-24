@@ -88,8 +88,8 @@ export function ProjectPageTemplate({object,  t, params, headerDisplay, stickyHe
             
             {object.screenShoots?.length > 0  &&
             // Below lg the strip reaches both screen edges and each image is as wide as the text (100cqi minus the page padding)
-            <section className="max-lg:[container-type:inline-size] -mx-4 md:-mx-10 lg:mx-0 lg:h-96 lg:w-full">
-              <DragStrip className="h-full">
+            <section className="max-lg:[container-type:inline-size] -mx-4 md:-mx-10 lg:mx-0 lg:h-96">
+              <DragStrip>
                 {object.screenShoots.map((screenShoot, idx) =>
                   <CarrouselItem key={idx} screenShoot={screenShoot}/>
                 )}

@@ -14,7 +14,6 @@
     "no-projects-filter": "Ningún proyecto coincide con los filtros actuales.",
     "filters": "Filtros",
     "clear": "Limpiar",
-    "remove-filter": "Quitar filtro",
     "others": {
         "title": "Otros proyectos",
         "icon": "miscelanea"

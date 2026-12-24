@@ -75,7 +75,7 @@ export default async function Footer({ params }: { params: { locale: string } })
           </header>
 
           {/* One column as wide as the longest link: the icons line up, and from lg no preview card covers a link. */}
-          <nav className="flex flex-col gap-4 items-stretch w-fit lg:self-start">
+          <nav className="flex flex-col gap-4 lg:self-start">
             <LinkPreviewTrigger kind="cv" side="right" className={linkOnly}>
               <DownloadCV className='active:scale-95 active:duration-75'>
                 <Icon

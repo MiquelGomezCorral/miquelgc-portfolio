@@ -17,11 +17,12 @@ export default async function InfoSection({ params }: { params: { locale: string
   const {t} = await initTranslations(params.locale, i18nNamespaces)
 
   return (
-    <section id="Info-Section" className='w-full grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-x-4 gap-y-6 lg:flex lg:flex-col xl:flex-row-reverse lg:justify-between lg:gap-24 xl:gap-10'>
+    <section id="Info-Section" className='w-full flex flex-wrap justify-center items-center gap-x-4 gap-y-6 lg:flex-nowrap lg:flex-col xl:flex-row-reverse lg:justify-between lg:gap-24 xl:gap-10'>
       <Foto />
 
       <aside className="contents lg:flex flex-col gap-6 max-w-3xl lg:text-center xl:text-start">
-        <div className="flex flex-col gap-1 lg:contents">
+        {/* Below lg: takes the room beside the photo, never more than its longest line, so the pair centres */}
+        <div className="flex min-w-0 max-w-max flex-1 flex-col gap-1 lg:contents">
           <h1 className='text-3xl sm:text-5xl text-balance flex flex-col lg:flex-row justify-center xl:justify-start gap-1 lg:gap-4 font-bold'>
             {t("salute")} <GlowingText>Miquel Gómez!</GlowingText>
           </h1>
@@ -32,8 +33,8 @@ export default async function InfoSection({ params }: { params: { locale: string
             </GlowingText>
           </h2>
         </div>
-        <p className="col-span-2 max-lg:order-last max-lg:max-w-3xl text-sm sm:text-base text-miquel-white-500 flex flex-col gap-2">
-          <span className="max-lg:-mt-3 max-lg:-mb-2">
+        <p className="max-lg:basis-full max-lg:order-last text-sm sm:text-base text-miquel-white-500 flex flex-col gap-2">
+          <span className="max-lg:-mt-3 max-lg:-mb-2 max-lg:self-center">
             <IconCopy
               src="location-pin" title={Location}
               width={20} height={20}
@@ -43,7 +44,7 @@ export default async function InfoSection({ params }: { params: { locale: string
             />
           </span>
 
-          <span>
+          <span className="max-lg:max-w-3xl">
             {t("description").split(/(\*\*[^*]+\*\*)/).map((part: string, i: number) =>
               part.startsWith('**') && part.endsWith('**')
                 ? <span key={i} className="font-bold text-miquel-white-200">{part.slice(2, -2)}</span>
@@ -53,7 +54,7 @@ export default async function InfoSection({ params }: { params: { locale: string
         </p>
 
 
-        <footer className="col-span-2 flex flex-wrap gap-2 lg:justify-center xl:justify-start lg:gap-4">
+        <footer className="max-lg:basis-full flex flex-wrap gap-2 justify-center xl:justify-start lg:gap-4">
           <LinkPreviewTrigger kind="cv" className="inline-flex max-w-44">
             <DownloadCV>
               <IconGlowingButton

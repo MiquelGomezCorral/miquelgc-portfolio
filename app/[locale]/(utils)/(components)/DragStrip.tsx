@@ -5,10 +5,9 @@
 // Scripted play()/pause() overrides CSS animation-play-state, so hover and reduced motion are handled here.
 
 import { useEffect, useRef } from "react"
-import cn from "classnames"
 import { Marquee } from "./Marquee"
 
-export function DragStrip({ children, className }: { children: React.ReactNode, className?: string }) {
+export function DragStrip({ children }: { children: React.ReactNode }) {
   const boxRef = useRef<HTMLDivElement>(null!)
 
   useEffect(() => {
@@ -90,8 +89,8 @@ export function DragStrip({ children, className }: { children: React.ReactNode, 
 
   return (
     // -webkit-user-select: the build adds no prefixes and Safari needs it, or a drag selects the images
-    <div ref={boxRef} className={cn("touch-pan-y touch-pinch-zoom select-none [-webkit-user-select:none] cursor-grab active:cursor-grabbing", className)}>
-      <Marquee className="w-full h-full">
+    <div ref={boxRef} className="h-full touch-pan-y touch-pinch-zoom select-none [-webkit-user-select:none] cursor-grab active:cursor-grabbing">
+      <Marquee className="h-full">
         {children}
       </Marquee>
     </div>

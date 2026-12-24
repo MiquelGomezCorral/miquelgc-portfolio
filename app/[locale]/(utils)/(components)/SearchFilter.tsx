@@ -1,7 +1,7 @@
 "use client"
 
-import type { MouseEvent, ReactNode } from "react"
-import { useEffect, useId, useMemo, useRef, useState } from "react"
+import type { ReactNode } from "react"
+import { useEffect, useId, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { AnimatePresence, motion } from "framer-motion"
 import cn from "classnames"
@@ -21,7 +21,7 @@ export type SearchFacet<T> = {
   values: string[]
   get: (item: T) => string[]
   className: (value: string, on: boolean) => string
-  render?: (value: string) => string
+  render: (value: string) => string
   mode?: "and" | "or"
 }
 
@@ -43,9 +43,8 @@ const buttonBase = "rounded-full px-4 py-1 text-xs border transition-colors"
 // The 26 px chip keeps its look and gets a 40 px tap area below desktop
 const tapArea = "max-lg:relative after:absolute after:inset-x-0 after:-inset-y-2 lg:after:hidden"
 const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-miquel-blue-400"
-// Phosphor funnel-simple and x, regular weight
+// Phosphor funnel-simple, regular weight
 const FUNNEL = "M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z"
-const CROSS = "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"
 
 export function SearchFilter<T>({ items, locale, fields, facets, placeholder, stopWords = [], debounceMs = 0, fuzzyWeight = 0, fuzzyDistance = 1, controls, render }: SearchFilterProps<T>) {
   const [query, setQuery] = useState("")
@@ -53,7 +52,6 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
   const [selected, setSelected] = useState<Record<string, string[]>>({})
   const [open, setOpen] = useState(false)
   const panelId = useId()
-  const filtersButton = useRef<HTMLButtonElement>(null)
   const { t } = useTranslation("projects")
 
   useEffect(() => {
@@ -65,7 +63,8 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
   const stopWordSet = useMemo(() => new Set(stopWords.map(normalizeText)), [stopWords])
   const tokens = useMemo(() => tokenize(debouncedQuery, stopWordSet), [debouncedQuery, stopWordSet])
 
-  const active = facets.flatMap(facet => (selected[facet.key] ?? []).map(value => ({ facet, value })))
+  const active = facets.flatMap(facet => selected[facet.key] ?? [])
+  const groups = facets.filter(facet => facet.values.length > 0)
   const filtering = tokens.length > 0 || active.length > 0
 
   const shown = useMemo(() => items
@@ -84,15 +83,6 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
     })
   }
 
-  // The pressed x or "Clear" disappears, so focus goes to "Filters". Only a key press (detail 0) scrolls there
-  const focusFilters = (event: MouseEvent) => {
-    filtersButton.current?.focus({ preventScroll: true })
-    if (event.detail > 0) return
-    // Stops the smooth scroll a Tab started: scrollIntoView alone does not replace one that has not moved yet
-    window.scrollTo({ top: window.scrollY, behavior: "instant" })
-    filtersButton.current?.scrollIntoView({ block: "center" })
-  }
-
   return (
     <>
       <section className="w-full flex flex-col gap-4">
@@ -109,7 +99,6 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
           <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:shrink-0">
             {controls}
             <button
-              ref={filtersButton}
               type="button"
               aria-expanded={open}
               aria-controls={panelId}
@@ -126,8 +115,7 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
 
         {/* Folded behind "Filters" below lg, always open from lg */}
         <div id={panelId} className={cn(open ? "flex" : "hidden", "flex-col gap-4 rounded-3xl border border-miquel-black-300 bg-miquel-black-500 p-4 lg:flex lg:border-0 lg:bg-transparent lg:p-0")}>
-          {facets.map(facet =>
-            facet.values.length > 0 &&
+          {groups.map((facet, index) =>
             <div key={facet.key} className="flex flex-col gap-[5px] lg:gap-2">
               <p className="text-xs text-miquel-white-500 lg:text-inherit lg:uppercase lg:tracking-[0.2em] lg:opacity-40">{facet.label}</p>
               {/* layoutDependency: without it the chips zoom in from the corner each time the panel is shown */}
@@ -148,39 +136,20 @@ export function SearchFilter<T>({ items, locale, fields, facets, placeholder, st
                         onClick={() => toggle(facet.key, value)}
                         className={cn(buttonBase, tapArea, facet.className(value, on))}
                       >
-                        {facet.render ? facet.render(value) : value}
+                        {facet.render(value)}
                       </motion.button>
                     )
                   })}
                 </AnimatePresence>
+                {index === groups.length - 1 && active.length > 0 &&
+                  <button type="button" onClick={() => setSelected({})} className={cn(buttonBase, tapArea, "border-transparent underline underline-offset-4", focusRing)}>
+                    {t("clear")}
+                  </button>
+                }
               </motion.div>
             </div>
           )}
         </div>
-
-        {/* After the panel: above it, the first pick would push the chips down under the finger */}
-        {active.length > 0 &&
-          <div className="flex flex-wrap items-center gap-2 lg:hidden">
-            {active.map(({ facet, value }) => {
-              const label = facet.render ? facet.render(value) : value
-              return (
-                <button
-                  type="button"
-                  key={`${facet.key}:${value}`}
-                  aria-label={`${t("remove-filter")}: ${label}`}
-                  onClick={event => { toggle(facet.key, value); focusFilters(event) }}
-                  className={cn("flex h-11 items-center gap-2 rounded-full border pl-4 pr-3 text-xs", facet.className(value, true), focusRing)}
-                >
-                  {label}
-                  <Glyph path={CROSS} size={16} />
-                </button>
-              )
-            })}
-            <button type="button" onClick={event => { setSelected({}); focusFilters(event) }} className={cn("h-11 rounded-full px-3 text-xs underline underline-offset-4", focusRing)}>
-              {t("clear")}
-            </button>
-          </div>
-        }
       </section>
 
       {render(shown, filtering)}
