@@ -9,6 +9,7 @@ class Configuration {
 
     // =============== General ===============
     public portraitSrc = "/assets/miquel/Yo-edited.webp",
+    public linkedinBannerSrc = "/assets/miquel/monkey.webp", // LinkedIn gives no banner to fetch: a saved copy
     public numProjectsLanding = 5,
     public projectOtherTag = "other" as const,
     public projectInteractiveTag = "interactive" as const,
