@@ -264,7 +264,7 @@ export function MultiChoice<T extends string>({ options, value, onChange, classN
           key={key}
           type="button"
           onClick={() => onChange(key as T)}
-          className={cn("rounded-full px-3 py-2 text-sm transition-[background-color,opacity]",
+          className={cn("max-lg:h-10 rounded-full px-3 py-2 text-sm transition-[background-color,opacity]",
             value === key ? "bg-miquel-blue-400" : "opacity-60 hover:opacity-100")}
         >
           {text}

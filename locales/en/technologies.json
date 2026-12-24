@@ -4,14 +4,15 @@
     "title": "Technologies",
     "all": "All",
     "search": "Search technologies...",
+    "no-match": "No technologies match your search.",
     "languages":{
         "title": "Programming Languages"
     },
     "tools":{
-        "title": "Frameworks and development Tools"
+        "title": "Frameworks and Development Tools"
     },
     "data":{
-        "title": "Data Analisys and Processing "
+        "title": "Data Analysis and Processing"
     },
     "ai":{
         "title": "Artificial Intelligence and Models"

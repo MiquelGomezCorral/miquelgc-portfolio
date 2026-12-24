@@ -5,7 +5,7 @@ import { ProjectType } from "@/app/[locale]/(utils)/(constants)/project.text.d";
 import GlowingText from "@/app/[locale]/(utils)/(components)/GlowingText";
 import { TechnologyMarquee } from "@/app/[locale]/(utils)/(components)/Technologies";
 
-import { Marquee } from "@/app/[locale]/(utils)/(components)/Marquee";
+import { DragStrip } from "@/app/[locale]/(utils)/(components)/DragStrip";
 import Header from "@/app/[locale]/(sections)/Header";
 import Footer from "@/app/[locale]/(sections)/Footer";
 import type { TFunction } from "i18next";
@@ -63,7 +63,7 @@ export function ProjectPageTemplate({object,  t, params, headerDisplay, stickyHe
             <section className="flex flex-col gap-6 col-span-7">
               <span>
                 <header className="flex items-end gap-3">
-                  <h2 className="text-5xl text-balance">{object.title}</h2>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl text-balance">{object.title}</h2>
 
                   {object.github &&
                     <IconLink
@@ -87,13 +87,13 @@ export function ProjectPageTemplate({object,  t, params, headerDisplay, stickyHe
             </section>
             
             {object.screenShoots?.length > 0  &&
-            <section className="h-52 sm:h-96 w-full">
-              <Marquee pauseOnHover
-                className="[--duration:20s] w-full h-full">
+            // Below lg the strip reaches both screen edges and each image is as wide as the text (100cqi minus the page padding)
+            <section className="max-lg:[container-type:inline-size] -mx-4 md:-mx-10 lg:mx-0 lg:h-96 lg:w-full">
+              <DragStrip className="h-full">
                 {object.screenShoots.map((screenShoot, idx) =>
                   <CarrouselItem key={idx} screenShoot={screenShoot}/>
                 )}
-              </Marquee>
+              </DragStrip>
             </section>
             }
 
@@ -117,12 +117,13 @@ export function CarrouselItem({ screenShoot }: { screenShoot: string}) {
     ? screenShoot
     : `/assets/projects/${screenShoot}.webp`;
   return (
-    <figure className="relative h-full aspect-video" aria-label={screenShoot}>
+    <figure className="relative aspect-video w-[calc(100cqi-2rem)] md:w-[calc(100cqi-5rem)] lg:h-full lg:w-auto" aria-label={screenShoot}>
       <Image
         src={src}
         alt={screenShoot}
         fill
-        sizes="(min-width: 640px) 384px, 208px"
+        draggable={false}
+        sizes="(min-width: 1024px) 384px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
         className="rounded-xl"
       />
     </figure>

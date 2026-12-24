@@ -4,6 +4,7 @@
     "title": "Tecnologías",
     "all": "Todas",
     "search": "Buscar tecnologías...",
+    "no-match": "Ninguna tecnología coincide con tu búsqueda.",
     
     "languages":{
         "title": "Lenguajes de Programación"
