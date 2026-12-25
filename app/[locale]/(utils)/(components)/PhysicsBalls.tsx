@@ -74,42 +74,54 @@ function createBalls(width: number, height: number): Ball[] {
   return balls
 }
 
-function collideBalls(balls: Ball[]) {
+// Two balls closing in slower than this are resting on each other: they do not bounce, so a pile
+// settles. Four frames of gravity, so with no gravity every hit still bounces.
+const REST_SPEED = CONFIG.physicsBallsGravity * 4
+
+/** Separates the balls that overlap and bounces them. `step` is the time one small step covers, in frames. */
+function collideBalls(balls: Ball[], step: number) {
   for (let i = 0; i < balls.length; i++) {
     for (let j = i + 1; j < balls.length; j++) {
       const a = balls[i]
       const b = balls[j]
       const dx = b.x - a.x
       const dy = b.y - a.y
-      const distance = Math.hypot(dx, dy) || 1
       const minDistance = a.radius + b.radius
+      // Squared distances: this runs for every pair in every small step, and a root is slow.
+      const distanceSquared = dx * dx + dy * dy
 
-      if (distance >= minDistance) continue
+      if (distanceSquared >= minDistance * minDistance) continue
 
-      const nx = dx / distance
-      const ny = dy / distance
+      const distance = Math.sqrt(distanceSquared)
+      // Same centre: no direction between them, so any one separates them.
+      const nx = distance ? dx / distance : 1
+      const ny = distance ? dy / distance : 0
       const overlap = minDistance - distance
       const totalMass = a.mass + b.mass
+      const aShare = b.mass / totalMass
+      const bShare = a.mass / totalMass
 
-      a.x -= nx * overlap * (b.mass / totalMass)
-      a.y -= ny * overlap * (b.mass / totalMass)
-      b.x += nx * overlap * (a.mass / totalMass)
-      b.y += ny * overlap * (a.mass / totalMass)
+      a.x -= nx * overlap * aShare
+      a.y -= ny * overlap * aShare
+      b.x += nx * overlap * bShare
+      b.y += ny * overlap * bShare
 
-      const relativeVx = b.vx - a.vx
-      const relativeVy = b.vy - a.vy
-      const speed = relativeVx * nx + relativeVy * ny
+      const closingSpeed = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny
 
-      if (speed >= 0) continue
+      if (closingSpeed <= 0) continue
 
-      const impulse = -(1 + CONFIG.physicsBallsCollisionRestitution) * speed / ((1 / a.mass) + (1 / b.mass))
-      const impulseX = impulse * nx
-      const impulseY = impulse * ny
+      const bounceSpeed = closingSpeed > REST_SPEED ? closingSpeed * CONFIG.physicsBallsCollisionRestitution : 0
+      // Moving the balls apart is not enough: a ball held up by the pile must also stop falling, or
+      // the pile keeps sinking into itself. So the pair leaves at least as fast as it was pushed
+      // apart. The cap stops deep overlaps (ten balls born on one point) from exploding.
+      // No push speed when no time passed (two frames on one timestamp): 0 / 0 would spread NaN.
+      const pushSpeed = step > 0 ? Math.min(overlap / step, CONFIG.physicsBallsPushSpeed) : 0
+      const speedChange = Math.max(closingSpeed + bounceSpeed, pushSpeed)
 
-      a.vx -= impulseX / a.mass
-      a.vy -= impulseY / a.mass
-      b.vx += impulseX / b.mass
-      b.vy += impulseY / b.mass
+      a.vx -= nx * speedChange * aShare
+      a.vy -= ny * speedChange * aShare
+      b.vx += nx * speedChange * bShare
+      b.vy += ny * speedChange * bShare
     }
   }
 }
@@ -197,9 +209,6 @@ export default function PhysicsBalls() {
       balls = balls.filter((ball) => time - ball.createdAt < CONFIG.physicsBallsLifetime)
 
       for (const ball of balls) {
-        ball.x += ball.vx * delta
-        ball.y += ball.vy * delta
-
         const dx = ball.x - pointer.x
         const dy = ball.y - pointer.y
         const distance = Math.hypot(dx, dy) || 1
@@ -220,27 +229,41 @@ export default function PhysicsBalls() {
         }
       }
 
-      collideBalls(balls)
+      // Small steps keep a pile firm. In one big step the floor pushes the bottom balls back into
+      // the ones above and the pile sinks into itself.
+      const step = delta / CONFIG.physicsBallsSubsteps
+
+      for (let substep = 0; substep < CONFIG.physicsBallsSubsteps; substep++) {
+        for (const ball of balls) {
+          ball.vy += CONFIG.physicsBallsGravity / CONFIG.physicsBallsSubsteps
+          ball.x += ball.vx * step
+          ball.y += ball.vy * step
+        }
+
+        collideBalls(balls, step)
+
+        for (const ball of balls) {
+          if (ball.x < ball.radius) {
+            ball.x = ball.radius
+            ball.vx = Math.abs(ball.vx) * CONFIG.physicsBallsBounce
+          } else if (ball.x > width - ball.radius) {
+            ball.x = width - ball.radius
+            ball.vx = -Math.abs(ball.vx) * CONFIG.physicsBallsBounce
+          }
+
+          if (ball.y < ball.radius) {
+            ball.y = ball.radius
+            ball.vy = Math.abs(ball.vy) * CONFIG.physicsBallsBounce
+          } else if (ball.y > height - ball.radius) {
+            ball.y = height - ball.radius
+            ball.vy = -Math.abs(ball.vy) * CONFIG.physicsBallsBounce
+          }
+        }
+      }
 
       for (const ball of balls) {
         ball.vx *= CONFIG.physicsBallsDrag
         ball.vy *= CONFIG.physicsBallsDrag
-
-        if (ball.x < ball.radius) {
-          ball.x = ball.radius
-          ball.vx = Math.abs(ball.vx) * CONFIG.physicsBallsBounce
-        } else if (ball.x > width - ball.radius) {
-          ball.x = width - ball.radius
-          ball.vx = -Math.abs(ball.vx) * CONFIG.physicsBallsBounce
-        }
-
-        if (ball.y < ball.radius) {
-          ball.y = ball.radius
-          ball.vy = Math.abs(ball.vy) * CONFIG.physicsBallsBounce
-        } else if (ball.y > height - ball.radius) {
-          ball.y = height - ball.radius
-          ball.vy = -Math.abs(ball.vy) * CONFIG.physicsBallsBounce
-        }
 
         drawBall(ball)
       }

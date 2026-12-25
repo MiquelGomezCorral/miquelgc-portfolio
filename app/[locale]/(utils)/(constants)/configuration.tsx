@@ -73,9 +73,12 @@ class Configuration {
     public physicsBallsCreateEvent = "physics-ball:create",
     public physicsBallsPointerRadius = 150,
     public physicsBallsCount = 0,
-    public physicsBallsDrag = 0.992,
-    public physicsBallsBounce = 0.9,
-    public physicsBallsCollisionRestitution = 1,
+    public physicsBallsGravity = 0.5,
+    public physicsBallsDrag = 0.99,
+    public physicsBallsBounce = 0.8,
+    public physicsBallsCollisionRestitution = 0.95,
+    public physicsBallsSubsteps = 8,  // Small steps per frame. With fewer, big piles sink into themselves
+    public physicsBallsPushSpeed = 4, // Top speed two overlapping balls gain per small step. Higher: firmer piles, clicks burst harder
     public physicsBallsKickWindow = 160,
     public physicsBallsMinImpulse = 2.5,
     public physicsBallsImpulseMultiplier = 1.15,
