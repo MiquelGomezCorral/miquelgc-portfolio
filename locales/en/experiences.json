@@ -38,25 +38,11 @@
         "place": "Almenara, Castellón",
         "description": "On this page I have made my **image editing skills** available to a variety of clients, with clients from all over the world. My work varied from client to client, but some examples are: Images for product promotion, photo and portrait retouching or image creation for digital marketing (Amazon)."
     },
-    "puntiseguit": {
-        "title": "Tutoring Teacher",
-        "company": "Punt I Seguit",
-        "date": "Sep 2023 - Jun 2024",
+    "almenara": {
+        "title": "Hometown Jobs",
+        "company": "Punt I Seguit, Karting ERK & Papi Beach",
+        "date": "Jun 2021 - Jun 2024",
         "place": "Almenara, Castellón",
-        "description": "At Punt I Seguit, I had the opportunity to teach students from 1st year of ESO to 2nd year of Bachillerato, reinforcing their learning to improve their grades. In addition to that, and motivated to teach, since I entered university I have taught other classmates in a formal way."
-    },
-    "karting": {
-        "title": "Waiter",
-        "company": "Karting ERK",
-        "date": "Jun 2022 - Sep 2022",
-        "place": "Almenara, Castellón",
-        "description": "During the summer months, I worked as a waiter at the karting restaurant in my hometown."
-    },
-    "papibeach": {
-        "title": "Kitchen Assistant",
-        "company": "Papi Beach",
-        "date": "Jun 2021 - Sep 2021",
-        "place": "Almenara, Castellón",
-        "description": "During the summer months, I worked as a kitchen assistant at the Papi Beach snack bar in my hometown."
+        "description": "- **Tutoring teacher** at Punt I Seguit (Sep 2023 - Jun 2024): I taught students from 1st year of ESO to 2nd year of Bachillerato, reinforcing their learning to improve their grades. Motivated to teach, since I entered university I have also taught other classmates in a formal way.\n- **Waiter** at the karting restaurant (summer 2022).\n- **Kitchen assistant** at the Papi Beach snack bar (summer 2021)."
     }
 }

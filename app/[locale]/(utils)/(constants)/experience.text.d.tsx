@@ -57,38 +57,17 @@ export const getExperiences = (t: TFunction): CardType[] => {
     link: "https://www.fiverr.com/",
     silly: ": /" 
   }
-  const PuntISeguit: CardType = {
-    title: t("puntiseguit.title"), 
-    company: t("puntiseguit.company"), 
-    place: t("puntiseguit.place"),
-    date: t("puntiseguit.date"), 
-    description: t("puntiseguit.description"),  
-    technologies: [], 
-    logo: "experience/PuntISeguitText",
-    link: "https://www.facebook.com/AcademiaDestudisPuntISeguit/?locale=ca_ES",
-    silly: "^_^" 
-  }
-  const Karting: CardType = {
-    title: t("karting.title"), 
-    company: t("karting.company"), 
-    date: t("karting.date"), 
-    place: t("karting.place"),
-    description: t("karting.description"),
-    technologies: [], 
-    logo: "experience/EKR",
-    link: "http://www.kartingalmenara.com/",
-    silly: ":)" 
-  }
-  const PapiBeach: CardType = {
-    title: t("papibeach.title"),
-    company: t("papibeach.company"), 
-    date: t("papibeach.date"), 
-    place: t("papibeach.place"),
-    description: t("papibeach.description"),  
-    technologies: [], 
-    logo: "experience/PapiBeach",
-    link: "https://www.facebook.com/papibeach/",
-    silly: "T-T" 
+  // Tutoring, waiting tables and kitchen work in the owner's town: one card, the town as its logo.
+  const Almenara: CardType = {
+    title: t("almenara.title"),
+    company: t("almenara.company"),
+    date: t("almenara.date"),
+    place: t("almenara.place"),
+    description: t("almenara.description"),
+    technologies: [],
+    logo: "experience/Almenara",
+    link: "https://es.wikipedia.org/wiki/Almenara_(Castell%C3%B3n)",
+    silly: "^_^"
   }
 
   return[
@@ -97,8 +76,6 @@ export const getExperiences = (t: TFunction): CardType[] => {
     Vidext,
     Laberit,
     Fiverr,
-    PuntISeguit,
-    Karting,
-    PapiBeach,
+    Almenara,
   ]
 }
