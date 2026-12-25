@@ -23,7 +23,7 @@ const offClass = "bg-transparent border-miquel-black-300 opacity-70 hover:opacit
 export function ProjectsSearch({ main, others, locale }: { main: ProjectType[], others: ProjectType[], locale: Locale }) {
   const { t: tProjects } = useTranslation("projects")
   const { t: tTech } = useTranslation("technologies")
-  const [sortMode, setSortMode] = useState<"relevancy" | "time">("time")
+  const [sortMode, setSortMode] = useState<"relevancy" | "time">("relevancy")
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc")
 
   const sortFn = (projects: ProjectType[]) => {
