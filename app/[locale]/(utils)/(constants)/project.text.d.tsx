@@ -181,7 +181,7 @@ export const getProjects = (t: TFunction):  ProjectType[] => {
     link: ProjectsFolder+"string_art",
     youtube: YoutubeEmbed+"", //video id
     github:  GithubLink+"miquelgc-portfolio/tree/main/app/%5Blocale%5D/projects/string_art",
-    relevancy: 90,
+    relevancy: 66,
     technologies: ["git", "javascript", "next", "react", "tailwind", "typescript"],
     tags: ["interactive", "personal"],
     search: {
