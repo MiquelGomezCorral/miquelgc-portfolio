@@ -1,5 +1,5 @@
 
-import { Foto } from "@/app/[locale]/(utils)/(components)/Foto";
+import { Photo } from "@/app/[locale]/(utils)/(components)/Photo";
 import { LinkPreviewTrigger } from "@/app/[locale]/(utils)/(components)/LinkPreview";
 import { DownloadCV } from "@/app/[locale]/(utils)/(components)/Utils";
 import GlowingText from "@/app/[locale]/(utils)/(components)/GlowingText";
@@ -18,7 +18,7 @@ export default async function InfoSection({ params }: { params: { locale: string
 
   return (
     <section id="Info-Section" className='w-full flex flex-wrap justify-center items-center gap-x-4 gap-y-6 lg:flex-nowrap lg:flex-col xl:flex-row-reverse lg:justify-between lg:gap-24 xl:gap-10'>
-      <Foto />
+      <Photo />
 
       <aside className="contents lg:flex flex-col gap-6 max-w-3xl lg:text-center xl:text-start">
         {/* Below lg: takes the room beside the photo, never more than its longest line, so the pair centres */}

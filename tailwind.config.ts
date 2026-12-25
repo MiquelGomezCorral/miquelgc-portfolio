@@ -113,7 +113,13 @@ const config: Config = {
         shimmer: {
           '0%': { backgroundPosition: '200% 0' },
           '100%': { backgroundPosition: '-200% 0' },
-        }
+        },
+        // One ping at the end of a long rest, so the duration sets how often it comes.
+        'ping-rare': {
+          '0%, 96%': { transform: 'scale(1)', opacity: '0' },
+          '96.1%': { transform: 'scale(1)', opacity: '0.7', animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)' },
+          '100%': { transform: 'scale(1.4)', opacity: '0' },
+        },
       },
       animation: {
         'fade-in-out': 'fadeOut 0.5s linear infinite alternate',
@@ -121,6 +127,7 @@ const config: Config = {
         "marquee-vertical": "marquee-vertical var(--duration) linear infinite",
         'spin-slow': 'spin 5s linear infinite',
         'ping-slow': 'ping 6s cubic-bezier(0, 0, 0.2, 1) infinite',
+        'ping-rare': 'ping-rare 60s infinite',
         'shimmer': 'shimmer 15s infinite linear'
       },
     },
