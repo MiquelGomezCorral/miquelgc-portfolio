@@ -2,6 +2,8 @@
 
 Personal portfolio, live at [miquelgc.net](https://miquelgc.net). Built with Next.js 15 (App Router), React 19 and Tailwind, in English and Spanish.
 
+[Download my CV (English, PDF)](https://raw.githubusercontent.com/MiquelGomezCorral/Curriculum/main/cv-base/cv_en.pdf)
+
 ## Run
 
 ```bash
@@ -61,17 +63,3 @@ More detail lives in `AGENTS.md` and `.agents/`.
 - `.next` sometimes breaks after a restart. Stop the server and run `rm -rf .next && bun dev` (Windows: `Remove-Item -Recurse -Force .next`). This also throws away the GitHub copy.
 - Do not hit the live site with scripts in a loop: Vercel answers 403 "Security Checkpoint" for a while. To know when a deploy is done, look at the commit's Vercel status on GitHub.
 
----
-
-<!-- portfolio-gallery:start -->
-## Gallery
-
-<p align="center">
-  <img src="readme_images/Portfolio%20(1)_169.webp" alt="Portfolio (1)" width="48%" />
-  <img src="readme_images/Portfolio%20(2)_169.webp" alt="Portfolio (2)" width="48%" />
-  <img src="readme_images/Portfolio%20(3)_169.webp" alt="Portfolio (3)" width="48%" />
-  <img src="readme_images/Portfolio%20(4)_169.webp" alt="Portfolio (4)" width="48%" />
-  <img src="readme_images/Portfolio%20(5)_169.webp" alt="Portfolio (5)" width="48%" />
-  <img src="readme_images/Portfolio%20(6)_169.webp" alt="Portfolio (6)" width="48%" />
-</p>
-<!-- portfolio-gallery:end -->
