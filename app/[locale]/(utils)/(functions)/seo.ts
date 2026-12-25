@@ -48,6 +48,8 @@ export function pageMetadata({
   image?: string;
 }): Metadata {
   const url = localizedUrl(locale, path);
+  // Social networks do not show SVG pictures: a project with an SVG logo shares the default image.
+  const shareImage = image && !/\.svg(\?|$)/i.test(image) ? { url: image } : DEFAULT_IMAGE;
   return {
     title,
     description,
@@ -57,7 +59,7 @@ export function pageMetadata({
       siteName: FullName,
       locale: locale === "es" ? "es_ES" : "en_US",
       type: "website",
-      images: [{ ...(image ? { url: image } : DEFAULT_IMAGE), alt: title }],
+      images: [{ ...shareImage, alt: title }],
     },
   };
 }
